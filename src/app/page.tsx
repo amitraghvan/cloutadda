@@ -1,28 +1,27 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/HeroSection";
-import { BrandMarquee } from "@/components/home/BrandMarquee";
-import { ManifestoSection } from "@/components/home/ManifestoSection";
 import { NumbersSection } from "@/components/home/NumbersSection";
-import { ArchitecturalCultureSection } from "@/components/home/ArchitecturalCultureSection";
+import { WhoWeAreSection } from "@/components/home/WhoWeAreSection";
 import { ServicesOverviewSection } from "@/components/home/ServicesOverviewSection";
-import { MemeWallSection } from "@/components/home/MemeWallSection";
-import { CloutCheckSection } from "@/components/home/CloutCheckSection";
+import { HowWeWorkSection } from "@/components/home/HowWeWorkSection";
+import { WhyCloutAddaSection } from "@/components/home/WhyCloutAddaSection";
 import { SelectedWorkSection } from "@/components/home/SelectedWorkSection";
 import { CreatorShowcaseSection } from "@/components/home/CreatorShowcaseSection";
-import { HowWeWorkSection } from "@/components/home/HowWeWorkSection";
+import { CloutCheckSection } from "@/components/home/CloutCheckSection";
+import { HomeFaqSection } from "@/components/home/HomeFaqSection";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 
 export const metadata: Metadata = {
-  title: "CLOUT ADDA® — Culture Meets Creativity | Official Website",
+  title: "CLOUT ADDA® — Creative & Culture Agency",
   description:
-    "Clout Adda is a culture-driven brand influence and experiences agency connecting brands with modern audiences through social media marketing, PR & meme marketing, verified creators, and live experiences.",
+    "We connect brands with culture, creators and conversations through strategic campaigns and unforgettable experiences.",
   alternates: {
     canonical: "https://cloutadda.com",
   },
   openGraph: {
-    title: "CLOUT ADDA® — YOUR EXPERIENCE ELEVATED.",
+    title: "CLOUT ADDA® — Make Your Brand Impossible to Ignore.",
     description:
-      "From social media and creators to PR, memes and real-world experiences, we help brands connect with people in ways they actually remember.",
+      "We connect brands with culture, creators and conversations through strategic campaigns and unforgettable experiences.",
     url: "https://cloutadda.com",
     type: "website",
   },
@@ -31,40 +30,37 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      {/* 01: Cinematic Hero */}
+      {/* 01: Hero */}
       <HeroSection />
 
-      {/* 02: Brand Marquee */}
-      <BrandMarquee />
-
-      {/* 03: Brand Manifesto */}
-      <ManifestoSection />
-
-      {/* 04: Numbers that Speak */}
+      {/* 02: Trust & Performance */}
       <NumbersSection />
 
-      {/* 05: Cinematic Red Architecture */}
-      <ArchitecturalCultureSection />
+      {/* 03: Who We Are */}
+      <WhoWeAreSection />
 
-      {/* 06: Our Services */}
+      {/* 04: Pastel Services Grid */}
       <ServicesOverviewSection />
 
-      {/* 07: The Clout Wall */}
-      <MemeWallSection />
-
-      {/* 08: Clout Check (Diagnostic Quiz) */}
-      <CloutCheckSection />
-
-      {/* 09: Selected Work */}
-      <SelectedWorkSection />
-
-      {/* 10: Creator Showcase */}
-      <CreatorShowcaseSection />
-
-      {/* 11: How We Work */}
+      {/* 05: Black Process Section */}
       <HowWeWorkSection />
 
-      {/* 12: Final CTA */}
+      {/* 06: Why Clout Adda (2x2 Pastel Grid) */}
+      <WhyCloutAddaSection />
+
+      {/* 07: Selected Work / Case Studies */}
+      <SelectedWorkSection />
+
+      {/* 08: Creator Network */}
+      <CreatorShowcaseSection />
+
+      {/* 09: Interactive Brand Diagnostic */}
+      <CloutCheckSection />
+
+      {/* 10: FAQ */}
+      <HomeFaqSection />
+
+      {/* 11: Custom Engagement & Final CTA */}
       <HomeCtaSection />
     </>
   );

@@ -3,12 +3,6 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-/**
- * High-Performance Scroll Progress Bar.
- * - Hardware-accelerated with CSS scaleX transform on direct DOM ref.
- * - Zero React state updates / zero re-render overhead on scroll.
- * - Respects prefers-reduced-motion.
- */
 export function ScrollProgress() {
   const barRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
@@ -39,7 +33,6 @@ export function ScrollProgress() {
       }
     };
 
-    // Initial update
     updateProgress();
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -55,12 +48,12 @@ export function ScrollProgress() {
 
   return (
     <div
-      className="fixed top-0 left-0 right-0 z-50 h-[2px] bg-transparent pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-transparent pointer-events-none"
       aria-hidden="true"
     >
       <div
         ref={barRef}
-        className="h-full w-full origin-left bg-gradient-to-r from-clout-red via-clout-bright to-clout-orange shadow-[0_0_8px_rgba(229,9,32,0.6)] will-change-transform"
+        className="h-full w-full origin-left bg-gradient-to-r from-[#E91E63] via-[#25E6C1] to-[#FFDB38] will-change-transform"
         style={{ transform: "scaleX(0)" }}
       />
     </div>

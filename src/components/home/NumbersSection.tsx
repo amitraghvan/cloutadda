@@ -1,90 +1,77 @@
-import { COMPANY_INFO } from "@/data/companyData";
+import { Eye, Building2, BadgeCheck } from "lucide-react";
 import { AnimatedCounter } from "@/components/animation/AnimatedCounter";
 
+const TRUST_CARDS = [
+  {
+    value: 500,
+    suffix: "M+",
+    label: "Total Views Delivered",
+    description: "Organic attention earned across video, meme, and creator campaigns.",
+    icon: Eye,
+    badgeBg: "bg-[#F8D1E0] text-[#050505]",
+    iconColor: "text-[#E91E63]",
+  },
+  {
+    value: 50,
+    suffix: "+",
+    label: "Companies Served",
+    description: "Direct engagements across startups, enterprises, and campus ecosystems.",
+    icon: Building2,
+    badgeBg: "bg-[#BDF8EB] text-[#050505]",
+    iconColor: "text-[#050505]",
+  },
+  {
+    value: 500,
+    suffix: "+",
+    label: "Verified Creators",
+    description: "Curated creators across 10+ verticals, backed by a 5,000+ creator pool.",
+    icon: BadgeCheck,
+    badgeBg: "bg-[#FFF2BF] text-[#050505]",
+    iconColor: "text-[#050505]",
+  },
+];
+
 export function NumbersSection() {
-  const numericStats = [
-    {
-      num: 500,
-      suffix: "M+",
-      label: COMPANY_INFO.metrics[0]?.label || "TOTAL VIEWS DELIVERED",
-      desc: COMPANY_INFO.metrics[0]?.description || "",
-    },
-    {
-      num: 50,
-      suffix: "+",
-      label: COMPANY_INFO.metrics[1]?.label || "COMPANIES SERVED",
-      desc: COMPANY_INFO.metrics[1]?.description || "",
-    },
-    {
-      num: 5000,
-      suffix: "+",
-      label: COMPANY_INFO.metrics[2]?.label || "INFLUENCER POOL",
-      desc: COMPANY_INFO.metrics[2]?.description || "",
-    },
-    {
-      num: 10,
-      suffix: "+",
-      label: COMPANY_INFO.metrics[3]?.label || "CORE VERTICALS",
-      desc: COMPANY_INFO.metrics[3]?.description || "",
-    },
-  ];
-
   return (
-    <section className="relative border-b border-white/[0.08] bg-[#050505] py-28 sm:py-36 overflow-hidden">
-      <div className="page-shell relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/[0.08] pb-8 mb-16">
-          <div>
-            <span className="text-[11px] font-mono tracking-[0.25em] text-clout-red uppercase">
-              Proven Footprint
-            </span>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl text-[#F4F0E9] font-light tracking-tight">
-              Numbers that{" "}
-              <span className="font-serif-italic text-white text-[1.15em] font-normal">speak.</span>
-            </h2>
-          </div>
-          <p className="text-sm text-[#AAA6A2] max-w-sm font-light leading-relaxed">
-            Attention delivered. Impact measured. Every campaign is engineered around outcomes that
-            matter to real people.
-          </p>
-        </div>
-
-        {/* Minimalist Editorial Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {numericStats.map((stat, idx) => (
-            <div
-              key={idx}
-              className="group rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-8 transition-all duration-300 hover:border-clout-red/40 hover:bg-[#0E0E0E] flex flex-col justify-between min-h-[220px]"
-            >
-              <div className="flex items-center justify-between text-xs font-mono text-[#827E7B]">
-                <span>0{idx + 1}</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-clout-red/60" />
-              </div>
-
-              <div className="my-6">
-                <div className="font-display text-5xl sm:text-6xl text-[#F4F0E9] font-extralight tracking-tight group-hover:text-white transition-colors">
-                  <AnimatedCounter value={stat.num} suffix={stat.suffix} />
+    <section className="py-12 sm:py-16 bg-[#F4F4F4]" aria-label="Trust and Performance">
+      <div className="page-shell">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {TRUST_CARDS.map((card) => {
+            const Icon = card.icon;
+            return (
+              <div
+                key={card.label}
+                className="studio-card rounded-[28px] bg-white border border-[#E3E3E3] p-7 sm:p-8 flex flex-col justify-between min-h-[210px]"
+              >
+                <div className="flex items-center justify-between">
+                  <span
+                    className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${card.badgeBg}`}
+                  >
+                    <Icon className={`h-5 w-5 ${card.iconColor}`} />
+                  </span>
+                  <span className="text-xs font-medium text-[#888888]">Verified Metric</span>
                 </div>
-                <div className="mt-2 font-mono text-xs font-normal tracking-wider text-[#AAA6A2] uppercase">
-                  {stat.label}
+
+                <div className="mt-6">
+                  <div className="font-display text-5xl sm:text-6xl font-extrabold tracking-tight text-[#050505]">
+                    <AnimatedCounter value={card.value} suffix={card.suffix} />
+                  </div>
+                  <h3 className="mt-2 font-display text-lg font-bold text-[#050505]">
+                    {card.label}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-[#666666] leading-relaxed">
+                    {card.description}
+                  </p>
                 </div>
               </div>
-
-              <p className="text-xs text-[#827E7B] font-light leading-relaxed border-t border-white/[0.06] pt-4">
-                {stat.desc}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Brochure Distinction Note */}
-        <div className="mt-12 rounded-xl border border-white/[0.08] bg-[#0A0A0A]/40 p-4 text-center">
-          <p className="text-[11px] text-[#827E7B] font-light font-mono">
-            <span className="text-[#AAA6A2] font-medium">Brochure Distinction Note:</span> The
-            5,000+ creator pool represents our broader outreach network; the 500+ verified figure
-            refers specifically to vetted, category-exclusive partners across 10+ core verticals.
-          </p>
-        </div>
+        <p className="mt-4 text-xs text-[#888888] text-center sm:text-left">
+          *500+ verified creators refers specifically to our vetted exclusive roster across 10+
+          categories; our broader pan-India outreach pool spans 5,000+ creators.
+        </p>
       </div>
     </section>
   );

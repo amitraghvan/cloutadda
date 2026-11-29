@@ -1,40 +1,38 @@
 "use client";
 
 import { useState } from "react";
+import { CheckCircle2 } from "lucide-react";
 import { EVENT_TYPES } from "@/data/servicesData";
 
 export function EventTypeSelector() {
   const [selectedEvent, setSelectedEvent] = useState(EVENT_TYPES[0]!);
 
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-8 sm:p-12 relative overflow-hidden">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/[0.08] pb-6 mb-8">
+    <div className="rounded-[28px] border border-[#E3E3E3] bg-white p-7 sm:p-10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E3E3E3] pb-6 mb-7">
         <div>
-          <span className="font-mono text-xs uppercase tracking-widest text-clout-red">
+          <span className="inline-block rounded-full bg-[#25E6C1]/20 px-3 py-1 text-xs font-semibold text-[#050505]">
             Experiential Formats
           </span>
-          <h3 className="mt-3 font-display font-light text-2xl sm:text-3xl text-[#F4F0E9] tracking-[-0.03em]">
-            Event Format <span className="font-serif-italic font-normal text-white">Explorer</span>
-          </h3>
+          <h3 className="mt-2.5 text-card-display text-[#050505]">Event Format Explorer</h3>
         </div>
-        <p className="text-xs sm:text-sm text-[#AAA6A2] font-light max-w-sm">
-          Select an event scale to discover our on-ground coordination and digital amplification
-          strategy.
+        <p className="text-sm text-[#666666] max-w-sm">
+          Explore how we design on-ground energy and digital amplification by event type.
         </p>
       </div>
 
-      {/* Selectors */}
-      <div className="flex flex-wrap gap-2.5 mb-8">
+      <div className="flex flex-wrap gap-2 mb-7">
         {EVENT_TYPES.map((evt) => {
           const isSelected = selectedEvent.id === evt.id;
           return (
             <button
               key={evt.id}
+              type="button"
               onClick={() => setSelectedEvent(evt)}
-              className={`rounded-full px-5 py-2.5 font-mono text-xs tracking-wider transition-all duration-200 ${
+              className={`rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
                 isSelected
-                  ? "bg-clout-red text-white shadow-[0_0_20px_rgba(229,9,32,0.35)]"
-                  : "bg-white/[0.03] text-[#AAA6A2] border border-white/10 hover:text-white hover:border-white/20"
+                  ? "bg-[#E91E63] text-white"
+                  : "bg-[#F4F4F4] text-[#050505] hover:bg-[#E3E3E3]"
               }`}
             >
               {evt.title}
@@ -43,52 +41,34 @@ export function EventTypeSelector() {
         })}
       </div>
 
-      {/* Selected Card */}
-      <div className="rounded-xl border border-clout-red/30 bg-[#050505] p-6 sm:p-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/[0.08] pb-4 mb-6 gap-3">
-          <div className="font-display font-light text-2xl sm:text-3xl text-white tracking-[-0.02em]">
+      <div className="rounded-2xl bg-[#F4F4F4] border border-[#E3E3E3] p-6 sm:p-8 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E3E3E3] pb-4 gap-2">
+          <div className="font-display text-2xl font-bold text-[#050505]">
             {selectedEvent.title}
           </div>
-          <span className="font-mono text-xs text-clout-red tracking-wider font-semibold">
-            {selectedEvent.highlight}
-          </span>
+          <span className="text-xs font-bold text-[#E91E63]">{selectedEvent.highlight}</span>
         </div>
 
-        <div className="mb-6 rounded-lg border border-white/[0.08] bg-[#0A0A0A] p-5">
-          <span className="font-mono text-[10px] uppercase text-[#AAA6A2] block mb-2 tracking-wider">
-            Focus &amp; Scale:
-          </span>
-          <p className="text-xs sm:text-sm text-[#F4F0E9] font-light">{selectedEvent.focus}</p>
+        <div className="rounded-xl bg-white border border-[#E3E3E3] p-4">
+          <span className="text-xs font-bold text-[#858585] block mb-1">Focus &amp; Scale</span>
+          <p className="text-sm text-[#050505] font-medium">{selectedEvent.focus}</p>
         </div>
 
-        <div className="mb-6 rounded-lg border border-white/[0.08] bg-[#0E0E0E] p-5">
-          <div className="font-mono text-[11px] uppercase tracking-wider text-clout-red mb-2">
-            Strategic Direction:
-          </div>
-          <p className="text-xs sm:text-sm text-[#AAA6A2] leading-relaxed font-light">
-            {selectedEvent.strategy}
-          </p>
+        <div className="rounded-xl bg-white border border-[#E3E3E3] p-4">
+          <span className="text-xs font-bold text-[#E91E63] block mb-1">Strategy</span>
+          <p className="text-sm text-[#666666] leading-relaxed">{selectedEvent.strategy}</p>
         </div>
 
-        <div>
-          <span className="font-mono text-[10px] uppercase text-[#AAA6A2] block mb-3 tracking-wider">
-            Key Agency Deliverables:
-          </span>
-          <div className="flex flex-wrap gap-2">
-            {selectedEvent.deliverables.map((item, i) => (
-              <span
-                key={i}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-[#F4F0E9]"
-              >
-                ✓ {item}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-6 border-t border-white/[0.06] pt-4 font-mono text-[10px] text-[#AAA6A2]/70 text-right italic">
-          *Illustrative creative direction. Actual venue access and talent curation are customized
-          to client brief.
+        <div className="flex flex-wrap gap-2">
+          {selectedEvent.deliverables.map((item) => (
+            <span
+              key={item}
+              className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E3E3E3] px-3.5 py-1.5 text-xs font-semibold text-[#050505]"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#25E6C1]" />
+              <span>{item}</span>
+            </span>
+          ))}
         </div>
       </div>
     </div>

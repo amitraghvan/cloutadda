@@ -6,69 +6,106 @@ interface PageHeaderProps {
   badge?: string;
   number?: string;
   title: string | ReactNode;
+  accentWord?: string;
   italicWord?: string;
   description: string;
   backHref?: string;
   backLabel?: string;
+  accentColor?: "pink" | "cyan" | "yellow" | "dark";
 }
+
+const ACCENT_MAP = {
+  pink: {
+    pill: "bg-[#F8D1E0] text-[#050505]",
+    dot: "bg-[#E91E63]",
+    word: "text-[#E91E63]",
+  },
+  cyan: {
+    pill: "bg-[#BDF8EB] text-[#050505]",
+    dot: "bg-[#050505]",
+    word: "text-[#050505] underline decoration-[#25E6C1] decoration-4 underline-offset-8",
+  },
+  yellow: {
+    pill: "bg-[#FFF2BF] text-[#050505]",
+    dot: "bg-[#050505]",
+    word: "text-[#050505] underline decoration-[#FFDB38] decoration-4 underline-offset-8",
+  },
+  dark: {
+    pill: "bg-[#F4F4F4] text-[#050505]",
+    dot: "bg-[#E91E63]",
+    word: "text-[#E91E63]",
+  },
+};
 
 export function PageHeader({
   badge = "CLOUT ADDA®",
   number,
   title,
+  accentWord,
   italicWord,
   description,
   backHref,
   backLabel = "Back",
+  accentColor = "pink",
 }: PageHeaderProps) {
+  const highlighted = accentWord ?? italicWord;
+  const styles = ACCENT_MAP[accentColor];
+
   return (
-    <div className="relative pt-32 pb-16 md:pt-40 md:pb-24 border-b border-white/[0.08] bg-[#050505] overflow-hidden">
-      {/* Cinematic luminous red gradient & architecture lines */}
-      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[450px] w-[900px] rounded-full bg-gradient-to-b from-[#E50920]/15 via-[#FF5A1F]/5 to-transparent blur-[140px]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px] opacity-40" />
+    <section className="pt-8 pb-8 md:pt-12 md:pb-12 bg-[#F4F4F4]">
+      <div className="page-shell">
+        <div className="rounded-[28px] sm:rounded-[32px] bg-white border border-[#E3E3E3] p-7 sm:p-12 lg:p-14 relative overflow-hidden shadow-[0_8px_28px_rgba(0,0,0,0.04)]">
+          {/* Playful Pastel Corner Shapes */}
+          <div
+            className="pointer-events-none absolute -top-16 -right-12 h-44 w-44 rounded-full bg-[#F8D1E0]/70"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -bottom-12 right-24 h-28 w-28 rounded-full bg-[#BDF8EB]/70"
+            aria-hidden="true"
+          />
 
-      {/* Subtle vertical architectural accent line */}
-      <div className="pointer-events-none absolute top-0 right-12 md:right-24 w-px h-full bg-gradient-to-b from-white/10 via-clout-red/20 to-transparent" />
+          <div className="relative z-10 max-w-4xl">
+            {backHref && (
+              <div className="mb-6">
+                <Link
+                  href={backHref}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#E3E3E3] bg-[#F4F4F4] px-4 py-1.5 text-xs font-semibold text-[#050505] hover:border-[#050505] transition-colors group"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 text-[#E91E63]" />
+                  <span>{backLabel}</span>
+                </Link>
+              </div>
+            )}
 
-      <div className="page-shell relative z-10">
-        {backHref && (
-          <div className="mb-8">
-            <Link
-              href={backHref}
-              className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-[#AAA6A2] hover:text-white transition-colors duration-200 group"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1 text-clout-red" />
-              <span className="uppercase">{backLabel}</span>
-            </Link>
+            <div className="flex items-center gap-2.5">
+              {number && (
+                <span className="inline-flex h-7 items-center rounded-full bg-[#050505] px-3 text-xs font-bold text-white">
+                  {number}
+                </span>
+              )}
+              <span
+                className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold ${styles.pill}`}
+              >
+                <span className={`h-2 w-2 rounded-full ${styles.dot}`} />
+                <span>{badge}</span>
+              </span>
+            </div>
+
+            <h1 className="mt-5 text-section-display text-[#050505]">
+              {title}
+              {highlighted && (
+                <>
+                  {" "}
+                  <span className={styles.word}>{highlighted}</span>
+                </>
+              )}
+            </h1>
+
+            <p className="mt-4 text-body-copy text-[#666666] max-w-2xl">{description}</p>
           </div>
-        )}
-
-        <div className="flex items-center gap-3">
-          {number && (
-            <span className="font-mono text-xs text-clout-red tracking-widest font-semibold">
-              {number}
-            </span>
-          )}
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] font-mono uppercase tracking-[0.2em] text-[#AAA6A2] backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-clout-red animate-pulse" />
-            {badge}
-          </span>
         </div>
-
-        <h1 className="mt-5 font-display font-light text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-[-0.03em] text-[#F4F0E9] leading-[1.08] max-w-4xl">
-          {title}
-          {italicWord && (
-            <>
-              {" "}
-              <span className="font-serif-italic font-normal text-white">{italicWord}</span>
-            </>
-          )}
-        </h1>
-
-        <p className="mt-6 text-base sm:text-lg text-[#AAA6A2] max-w-2xl font-light leading-relaxed">
-          {description}
-        </p>
       </div>
-    </div>
+    </section>
   );
 }

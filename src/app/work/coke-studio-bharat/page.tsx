@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { CokeStudioBharatView } from "@/components/work/CokeStudioBharatView";
 
 export const metadata: Metadata = {
-  title: "Coke Studio Bharat × LPU Case Study | CLOUT ADDA®",
+  title: "Coke Studio Bharat × CLOUT ADDA® Case Study | CLOUT ADDA®",
   description:
-    "Case study: Coke Studio Bharat × LPU with 30,000+ students and headline performances by Sunidhi Chauhan and Rashmeet Kaur.",
+    "Case study: Coke Studio Bharat × CLOUT ADDA® with 30,000+ students and headline performances by Sunidhi Chauhan and Rashmeet Kaur.",
   alternates: {
     canonical: "https://cloutadda.com/work/coke-studio-bharat",
   },

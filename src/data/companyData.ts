@@ -20,16 +20,16 @@ export const COMPANY_INFO = {
   generalEmail: "connect@cloutadda.com",
   contacts: [
     {
-      name: "Rudransh Mishra",
-      role: "Leadership & Partnerships",
-      email: "rudransh@cloutadda.com",
-      phone: "+91 92350 63201",
-    },
-    {
       name: "Yash Patel",
-      role: "Campaign Strategy & Operations",
+      role: "Leadership & Operations",
       email: "yash@cloutadda.com",
       phone: "+91 88155 13965",
+    },
+    {
+      name: "Rudransh Mishra",
+      role: "Campaign Strategy & Operations",
+      email: "rudransha@cloutadda.com",
+      phone: "+91 92350 63201",
     },
   ] as TeamContact[],
   metrics: [

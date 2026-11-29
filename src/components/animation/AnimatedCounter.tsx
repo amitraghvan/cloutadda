@@ -22,7 +22,7 @@ export function AnimatedCounter({
   value,
   prefix = "",
   suffix = "",
-  duration = 1.4,
+  duration = 0.65,
   className = "",
 }: AnimatedCounterProps) {
   // Initialize with the real value for immediate SSR readability

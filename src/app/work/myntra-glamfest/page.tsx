@@ -4,7 +4,7 @@ import { MyntraGlamfestView } from "@/components/work/MyntraGlamfestView";
 export const metadata: Metadata = {
   title: "Myntra Glamfest × LPU Case Study | CLOUT ADDA®",
   description:
-    "Case study: Myntra Glamfest × LPU featuring headline performer Farhan Akhtar at Baldev Raj Mittal Unipolis.",
+    "Case study: Myntra Glamfest × CLOUT ADDA® featuring headline performer Farhan Akhtar at Baldev Raj Mittal Unipolis.",
   alternates: {
     canonical: "https://cloutadda.com/work/myntra-glamfest",
   },

@@ -3,12 +3,12 @@ import Link from "next/link";
 import { ArrowUpRight, Instagram, Youtube, Linkedin } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ContentFormatSelector } from "@/components/services/ContentFormatSelector";
-import { MagneticButton } from "@/components/animation/MagneticButton";
+import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 
 export const metadata: Metadata = {
   title: "Social Media Marketing | Strategic Presence & Growth",
   description:
-    "Strategy, content creation and growth across Instagram, YouTube and LinkedIn. We help your brand build a social presence with a clear voice and a reason for people to engage.",
+    "Strategy, content creation and growth across Instagram, YouTube and LinkedIn. We help your brand build a social presence with a clear voice.",
   alternates: {
     canonical: "https://cloutadda.com/services/social-media-marketing",
   },
@@ -21,273 +21,99 @@ export const metadata: Metadata = {
   },
 };
 
+const DELIVERABLES = [
+  {
+    title: "Social Media Strategy",
+    description: "Narrative hooks, tone of voice, visual identity pillars, and growth goals.",
+  },
+  {
+    title: "Audience & Competitor Research",
+    description: "Uncovering subcultures and whitespace to anchor compelling content angles.",
+  },
+  {
+    title: "Content Planning & Calendaring",
+    description: "Balanced publishing cadence across educational, cultural, and product stories.",
+  },
+  {
+    title: "Content Creation & Production",
+    description: "Studio video, motion graphics, carousels, and copywriting built for retention.",
+  },
+  {
+    title: "Platform-Specific Storytelling",
+    description: "Tailoring core ideas natively for Instagram, YouTube, and LinkedIn.",
+  },
+  {
+    title: "Performance & Growth Review",
+    description: "Tracking saves, shares, reach velocity, and sentiment to guide every sprint.",
+  },
+];
+
+const PLATFORMS = [
+  {
+    name: "Instagram",
+    icon: Instagram,
+    badge: "bg-[#E91E63] text-white",
+    desc: "Visual aesthetic curation, vertical Reels, relatable culture commentary, and community conversation.",
+  },
+  {
+    name: "YouTube",
+    icon: Youtube,
+    badge: "bg-[#050505] text-white",
+    desc: "Algorithmic Shorts hooks, episodic storytelling, searchable video authority, and high dwell time.",
+  },
+  {
+    name: "LinkedIn",
+    icon: Linkedin,
+    badge: "bg-[#25E6C1] text-[#050505]",
+    desc: "Executive positioning, swipeable carousels, company culture spotlights, and B2B trust.",
+  },
+];
+
 export default function SocialMediaMarketingPage() {
-  const offerings = [
-    {
-      title: "Social Media Strategy",
-      description:
-        "Defining your brand's unique narrative hook, tone of voice, visual identity pillars, and growth objectives.",
-    },
-    {
-      title: "Audience & Competitor Research",
-      description:
-        "Analyzing subcultures, whitespace in your vertical, and audience friction points to uncover compelling content hooks.",
-    },
-    {
-      title: "Content Planning & Calendaring",
-      description:
-        "Structuring a balanced publishing cadence of educational, entertaining, and conversion-focused assets.",
-    },
-    {
-      title: "Content Creation & Production",
-      description:
-        "End-to-end studio video production, graphic design, motion assets, and copywriting tailored for engagement.",
-    },
-    {
-      title: "Creative Direction",
-      description:
-        "Establishing elevated visual aesthetics, custom color grading, and memorable typography systems.",
-    },
-    {
-      title: "Platform-Specific Storytelling",
-      description:
-        "Adapting single core ideas into platform-native executions across Instagram, YouTube, and LinkedIn.",
-    },
-    {
-      title: "Social Media Growth Support",
-      description:
-        "Community engagement tactics, trend hijacking, proactive comment interactions, and follower nurturing.",
-    },
-    {
-      title: "Content Performance Review",
-      description:
-        "Transparent, qualitative and quantitative monthly retrospectives analyzing reach, saves, sentiment, and conversions.",
-    },
-  ];
-
-  const workflowSteps = [
-    {
-      num: "01",
-      name: "Understand the Brand",
-      desc: "Discover your voice, core audience, and strategic milestones.",
-    },
-    {
-      num: "02",
-      name: "Plan the Content",
-      desc: "Architect monthly content pillars, shot lists, and distribution formats.",
-    },
-    {
-      num: "03",
-      name: "Create the Content",
-      desc: "High-velocity scripting, recording, motion editing, and copywriting.",
-    },
-    {
-      num: "04",
-      name: "Publish & Engage",
-      desc: "Platform-optimized scheduling, community management, and active conversation.",
-    },
-    {
-      num: "05",
-      name: "Review Performance",
-      desc: "Evaluate save rates, reach velocity, and feedback to refine the next sprint.",
-    },
-  ];
-
   return (
     <>
       <PageHeader
-        badge="SERVICE / 01"
+        badge="Social Media Marketing"
         number="01"
-        title="Your brand deserves more than another"
-        italicWord="post."
-        description="People are already spending time on social media. The challenge is giving them a reason to notice your brand. We bring strategy, creative content and consistent storytelling together to help your brand build a stronger social presence."
+        title="Your Brand Deserves More Than Another"
+        accentWord="Post."
+        description="We bring strategy, creative content and consistent storytelling together so audiences actually stop, engage, and remember your brand."
         backHref="/services"
-        backLabel="Back to Services"
+        backLabel="All Services"
+        accentColor="pink"
       />
 
-      {/* The Real Challenge */}
-      <section className="py-24 sm:py-32 border-b border-white/[0.08] bg-[#050505] relative">
+      {/* Core Deliverables */}
+      <section className="py-10 sm:py-16 bg-[#F4F4F4]">
         <div className="page-shell">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <span className="font-mono text-xs uppercase tracking-widest text-clout-red">
-                The Real Challenge
-              </span>
-              <h2 className="font-display font-light text-3xl sm:text-4xl lg:text-5xl text-[#F4F0E9] tracking-[-0.03em] leading-tight">
-                Posting every day is not the same as{" "}
-                <span className="font-serif-italic font-normal text-white">
-                  building a brand.
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 className="text-section-display text-[#050505]">What We Deliver.</h2>
+              <p className="mt-2 text-support-copy text-[#666666]">
+                Full-stack social infrastructure built for compounding brand presence.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 self-start rounded-full bg-[#050505] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#E91E63] transition-colors"
+            >
+              <span>Discuss Your Social Goals</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {DELIVERABLES.map((item, idx) => (
+              <div
+                key={item.title}
+                className="studio-card rounded-[24px] bg-white border border-[#E3E3E3] p-7 flex flex-col justify-between"
+              >
+                <span className="inline-flex h-8 w-10 items-center justify-center rounded-xl bg-[#F4F4F4] text-xs font-bold text-[#E91E63]">
+                  0{idx + 1}
                 </span>
-              </h2>
-              <div className="space-y-4 text-base sm:text-lg text-[#AAA6A2] font-light leading-relaxed">
-                <p>
-                  An active social media page does not automatically create meaningful engagement.
-                  Your content needs a clear direction, a consistent voice and a genuine
-                  understanding of the audience you want to reach.
-                </p>
-                <p>
-                  When every brand is publishing templated tips and generic announcements, audiences
-                  tune out. We help you cut through algorithmic noise with sharp, intentional
-                  storytelling that respects your audience's intelligence.
-                </p>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-8 sm:p-10 space-y-6">
-                <h3 className="font-display font-light text-2xl text-white tracking-[-0.02em]">
-                  What separates ordinary feeds from category leaders:
-                </h3>
-                <div className="space-y-5">
-                  <div className="flex items-start gap-4">
-                    <div className="w-1.5 h-1.5 rounded-full bg-clout-red mt-2 shrink-0" />
-                    <p className="text-sm text-[#AAA6A2] font-light leading-relaxed">
-                      <strong className="text-white font-medium">Cultural Context:</strong> Creating
-                      around real community conversations rather than isolated product self-praise.
-                    </p>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-1.5 h-1.5 rounded-full bg-clout-red mt-2 shrink-0" />
-                    <p className="text-sm text-[#AAA6A2] font-light leading-relaxed">
-                      <strong className="text-white font-medium">Platform Fluency:</strong> Respecting
-                      how a user consumes a LinkedIn post vs an Instagram Reel vs a YouTube Short.
-                    </p>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-1.5 h-1.5 rounded-full bg-clout-red mt-2 shrink-0" />
-                    <p className="text-sm text-[#AAA6A2] font-light leading-relaxed">
-                      <strong className="text-white font-medium">Consistency of Voice:</strong>{" "}
-                      Ensuring your brand sounds like a knowledgeable human team, never a robotic
-                      marketing brochure.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* What We Do Grid */}
-      <section className="py-24 sm:py-32 border-b border-white/[0.08] bg-[#0A0A0A]">
-        <div className="page-shell">
-          <div className="max-w-2xl mb-16">
-            <span className="font-mono text-xs uppercase tracking-widest text-clout-red">
-              Core Deliverables
-            </span>
-            <h2 className="mt-4 font-display font-light text-3xl sm:text-4xl lg:text-5xl text-[#F4F0E9] tracking-[-0.03em]">
-              What we <span className="font-serif-italic font-normal text-white">deliver</span>
-            </h2>
-            <p className="mt-4 text-base text-[#AAA6A2] font-light">
-              Comprehensive social infrastructure built for sustained, compounding brand presence.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {offerings.map((item, idx) => (
-              <div
-                key={idx}
-                className="rounded-2xl border border-white/[0.08] bg-[#050505] p-6 transition-all duration-300 hover:border-clout-red/50 hover:bg-[#0E0E0E]"
-              >
-                <span className="font-mono text-xs text-clout-red font-semibold">0{idx + 1}</span>
-                <h3 className="mt-3 font-display font-light text-xl text-white tracking-[-0.02em]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-xs sm:text-sm text-[#AAA6A2] font-light leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Platforms Focus */}
-      <section className="py-24 sm:py-32 border-b border-white/[0.08] bg-[#050505]">
-        <div className="page-shell">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="font-mono text-xs uppercase tracking-widest text-clout-red">
-              Channel Mastery
-            </span>
-            <h2 className="mt-4 font-display font-light text-3xl sm:text-4xl lg:text-5xl text-[#F4F0E9] tracking-[-0.03em]">
-              Our Documented Core{" "}
-              <span className="font-serif-italic font-normal text-white">Platforms</span>
-            </h2>
-            <p className="mt-4 text-base text-[#AAA6A2] font-light">
-              We specialize in the primary digital channels where Indian consumers and business
-              decision-makers congregate.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-8 text-center space-y-4 hover:border-white/20 transition-colors">
-              <div className="h-12 w-12 rounded-xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400 mx-auto">
-                <Instagram className="h-6 w-6" />
-              </div>
-              <h3 className="font-display font-light text-2xl text-white tracking-[-0.02em]">
-                Instagram
-              </h3>
-              <p className="text-xs sm:text-sm text-[#AAA6A2] font-light leading-relaxed">
-                Visual aesthetic curation, vertical reels, relatable culture commentary, and direct
-                community conversation.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-8 text-center space-y-4 hover:border-white/20 transition-colors">
-              <div className="h-12 w-12 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-500 mx-auto">
-                <Youtube className="h-6 w-6" />
-              </div>
-              <h3 className="font-display font-light text-2xl text-white tracking-[-0.02em]">
-                YouTube
-              </h3>
-              <p className="text-xs sm:text-sm text-[#AAA6A2] font-light leading-relaxed">
-                Algorithmic Shorts hooks, long-form episodic value, searchable video authority, and
-                high-dwell engagement.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-8 text-center space-y-4 hover:border-white/20 transition-colors">
-              <div className="h-12 w-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 mx-auto">
-                <Linkedin className="h-6 w-6" />
-              </div>
-              <h3 className="font-display font-light text-2xl text-white tracking-[-0.02em]">
-                LinkedIn
-              </h3>
-              <p className="text-xs sm:text-sm text-[#AAA6A2] font-light leading-relaxed">
-                Executive positioning, thought-leadership carousels, company culture spotlights, and
-                B2B pipeline trust.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Proposed Workflow */}
-      <section className="py-24 sm:py-32 border-b border-white/[0.08] bg-[#0A0A0A]">
-        <div className="page-shell">
-          <div className="max-w-2xl mb-16">
-            <span className="font-mono text-xs uppercase tracking-widest text-clout-red">
-              Proposed Workflow
-            </span>
-            <h2 className="mt-4 font-display font-light text-3xl sm:text-4xl lg:text-5xl text-[#F4F0E9] tracking-[-0.03em]">
-              Our <span className="font-serif-italic font-normal text-white">approach</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-            {workflowSteps.map((step) => (
-              <div
-                key={step.num}
-                className="rounded-2xl border border-white/[0.08] bg-[#050505] p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="font-mono text-xs text-clout-red font-semibold">{step.num}</span>
-                  <h3 className="mt-3 font-display font-light text-lg text-white tracking-[-0.02em]">
-                    {step.name}
-                  </h3>
-                  <p className="mt-3 text-xs text-[#AAA6A2] font-light leading-relaxed">
-                    {step.desc}
-                  </p>
+                <div className="mt-6">
+                  <h3 className="font-display text-xl font-bold text-[#050505]">{item.title}</h3>
+                  <p className="mt-2 text-sm text-[#666666] leading-relaxed">{item.description}</p>
                 </div>
               </div>
             ))}
@@ -295,38 +121,40 @@ export default function SocialMediaMarketingPage() {
         </div>
       </section>
 
-      {/* Interactive Element: Content Format Selector */}
-      <section className="py-24 sm:py-32 border-b border-white/[0.08] bg-[#050505]">
+      {/* Platforms */}
+      <section className="py-10 sm:py-16 bg-[#F4F4F4]">
+        <div className="page-shell">
+          <h2 className="text-section-display text-[#050505] mb-8">Core Platforms.</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {PLATFORMS.map((plt) => {
+              const Icon = plt.icon;
+              return (
+                <div
+                  key={plt.name}
+                  className="studio-card rounded-[28px] bg-white border border-[#E3E3E3] p-8 space-y-4"
+                >
+                  <span
+                    className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${plt.badge}`}
+                  >
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <h3 className="font-display text-2xl font-bold text-[#050505]">{plt.name}</h3>
+                  <p className="text-sm text-[#666666] leading-relaxed">{plt.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Format Explorer */}
+      <section className="py-10 sm:py-16 bg-[#F4F4F4]">
         <div className="page-shell">
           <ContentFormatSelector />
         </div>
       </section>
 
-      {/* Closing CTA */}
-      <section className="py-28 bg-[#050505] text-center relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#E50920]/5 to-transparent" />
-
-        <div className="page-shell max-w-2xl mx-auto relative z-10">
-          <h2 className="font-display font-light text-4xl sm:text-5xl lg:text-6xl text-[#F4F0E9] tracking-[-0.03em] leading-tight">
-            Let's give your brand a{" "}
-            <span className="font-serif-italic font-normal text-white">better feed.</span>
-          </h2>
-          <p className="mt-6 text-base text-[#AAA6A2] font-light leading-relaxed">
-            Ready to stop posting into the void? Tell us about your brand's growth goals.
-          </p>
-          <div className="mt-10">
-            <MagneticButton strength={0.25}>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-3 rounded-full bg-clout-red px-8 py-4 font-mono text-xs uppercase tracking-widest text-white shadow-[0_0_30px_rgba(229,9,32,0.35)] transition-all duration-300 hover:bg-white hover:text-black"
-              >
-                <span>Discuss Social Growth</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </MagneticButton>
-          </div>
-        </div>
-      </section>
+      <HomeCtaSection />
     </>
   );
 }

@@ -3,21 +3,21 @@ const PORT = process.env.PORT || 3000;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 const ROUTES_TO_TEST = [
-  { path: "/", expectedText: "moves fast" },
-  { path: "/about", expectedText: "Our Perspective" },
-  { path: "/services", expectedText: "Good ideas deserve great" },
+  { path: "/", expectedText: "Impossible" },
+  { path: "/about", expectedText: "Five-Discipline Framework" },
+  { path: "/services", expectedText: "Good Ideas Deserve Great" },
   { path: "/services/social-media-marketing", expectedText: "Social Media Marketing" },
-  { path: "/services/pr-meme-marketing", expectedText: "Meme Marketing" },
+  { path: "/services/pr-meme-marketing", expectedText: "Strategic Meme Marketing" },
   { path: "/services/influencer-marketing", expectedText: "Verified Creators" },
-  { path: "/services/social-events-marketing", expectedText: "Social Events Marketing" },
-  { path: "/services/podcasting", expectedText: "Podcasting" },
-  { path: "/work", expectedText: "PORTFOLIO ARCHIVE" },
+  { path: "/services/social-events-marketing", expectedText: "Social Events" },
+  { path: "/services/podcasting", expectedText: "Branded Podcasting" },
+  { path: "/work", expectedText: "Selected Work" },
   { path: "/work/leadership-summit", expectedText: "Leadership Summit" },
   { path: "/work/instaconfluence", expectedText: "InstaConfluence" },
   { path: "/work/bizfluence-2", expectedText: "Bizfluence 2.0" },
   { path: "/work/myntra-glamfest", expectedText: "Myntra Glamfest" },
   { path: "/work/coke-studio-bharat", expectedText: "Coke Studio Bharat" },
-  { path: "/contact", expectedText: "Talk directly with our" },
+  { path: "/contact", expectedText: "Something Happen" },
 ];
 
 async function runTests() {
@@ -35,7 +35,7 @@ async function runTests() {
 
       if (res.status === 200 && html.includes(route.expectedText)) {
         console.log(
-          `✓ [200 OK] ${route.path.padEnd(35)} (${elapsed}ms) - Verified text "${route.expectedText}"`,
+          `✓ [200 OK] ${route.path.padEnd(35)} (${elapsed}ms) - Verified "${route.expectedText}"`,
         );
         passed++;
       } else {

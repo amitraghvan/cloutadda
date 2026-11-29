@@ -1,32 +1,37 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   --font-sans:
-    var(--font-manrope), "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
-  --font-body: var(--font-dm-sans), "DM Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display:
+    var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body:
+    var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-handwritten: var(--font-caveat), "Caveat", cursive;
 
-  --color-clout-bg: #050505;
-  --color-clout-soft-bg: #0a0a0a;
-  --color-clout-charcoal: #151515;
-  --color-clout-deep-red: #a90012;
-  --color-clout-red: #e50920;
-  --color-clout-bright-red: #f32735;
-  --color-clout-orange: #ff5a1f;
-  --color-clout-white: #f4f0e9;
-  --color-clout-muted: #aaa6a2;
-  --color-clout-border: #292424;
+  /* Clout Adda 2.0 Controlled Color System */
+  --color-clout-bg: #f4f4f4;
+  --color-clout-surface: #ffffff;
+  --color-clout-black: #050505;
+  --color-clout-input: #f1f1f1;
+  --color-clout-border: #e3e3e3;
+  --color-clout-secondary: #666666;
+  --color-clout-muted: #888888;
+
+  --color-clout-pink: #e91e63;
+  --color-clout-light-pink: #f8d1e0;
+  --color-clout-mint: #25e6c1;
+  --color-clout-light-mint: #bdf8eb;
+  --color-clout-yellow: #ffdb38;
+  --color-clout-light-yellow: #fff2bf;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-xl: calc(var(--radius) + 8px);
+  --radius-2xl: calc(var(--radius) + 16px);
+  --radius-3xl: calc(var(--radius) + 24px);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -51,39 +56,75 @@
 
 :root {
   --font-manrope: "Manrope", sans-serif;
-  --font-dm-sans: "DM Sans", sans-serif;
-  --font-instrument-serif: "Instrument Serif", Georgia, serif;
-  --radius: 0.75rem;
-  --background: #050505;
-  --foreground: #f4f0e9;
-  --card: #0a0a0a;
-  --card-foreground: #f4f0e9;
-  --popover: #0a0a0a;
-  --popover-foreground: #f4f0e9;
-  --primary: #e50920;
+  --font-inter: "Inter", sans-serif;
+  --font-caveat: "Caveat", cursive;
+  --radius: 1rem;
+
+  /* Centralized Design Tokens */
+  --bg-primary: #f4f4f4;
+  --bg-secondary: #ffffff;
+  --bg-dark: #050505;
+  --bg-input: #f1f1f1;
+  --text-primary: #050505;
+  --text-secondary: #666666;
+  --text-muted: #888888;
+  --border-color: #e3e3e3;
+
+  --accent-pink: #e91e63;
+  --accent-light-pink: #f8d1e0;
+  --accent-mint: #25e6c1;
+  --accent-light-mint: #bdf8eb;
+  --accent-yellow: #ffdb38;
+  --accent-light-yellow: #fff2bf;
+
+  /* Typography Scale (Responsive Clamp) */
+  --type-hero: clamp(2.8rem, 6.2vw, 5.5rem);
+  --type-section: clamp(2.3rem, 4.5vw, 4rem);
+  --type-secondary: clamp(1.85rem, 3vw, 2.75rem);
+  --type-card: clamp(1.4rem, 2.2vw, 2rem);
+  --type-body: clamp(1rem, 1.2vw, 1.15rem);
+  --type-support: clamp(0.875rem, 1vw, 1rem);
+
+  /* Semantic Aliases */
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+  --card: var(--bg-secondary);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-secondary);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--bg-dark);
   --primary-foreground: #ffffff;
-  --secondary: #151515;
-  --secondary-foreground: #f4f0e9;
-  --muted: #aaa6a2;
-  --muted-foreground: #827e7b;
-  --accent: #e50920;
+  --secondary: var(--bg-input);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-input);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--accent-pink);
   --accent-foreground: #ffffff;
-  --destructive: #f32735;
+  --destructive: #d91b5c;
   --destructive-foreground: #ffffff;
-  --border: #292424;
-  --input: #292424;
-  --ring: #e50920;
+  --border: var(--border-color);
+  --input: var(--border-color);
+  --ring: var(--accent-pink);
 }
 
 @layer base {
   * {
-    border-color: var(--color-border);
+    border-color: var(--border-color);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
   }
 
   body {
-    background-color: #050505;
-    color: #f4f0e9;
-    letter-spacing: -0.01em;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--type-body);
+    font-weight: 400;
+    line-height: 1.55;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -94,136 +135,108 @@
   h3,
   h4,
   .font-display {
+    font-family: var(--font-display);
     letter-spacing: -0.03em;
-    font-weight: 300;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    background: #050505;
+    font-weight: 800;
   }
 
   ::selection {
-    background: #e50920;
+    background: var(--accent-pink);
     color: #ffffff;
   }
 }
 
-/* Editorial Serif Accent */
-.font-serif-italic {
-  font-family: var(--font-instrument-serif), "Instrument Serif", Georgia, serif !important;
-  font-style: italic !important;
-  font-weight: 400 !important;
-  letter-spacing: 0em;
+/* Responsive Type Utilities */
+.text-hero-display {
+  font-family: var(--font-display);
+  font-size: var(--type-hero);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
-/* Page Container */
+.text-section-display {
+  font-family: var(--font-display);
+  font-size: var(--type-section);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.text-secondary-display {
+  font-family: var(--font-display);
+  font-size: var(--type-secondary);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.text-card-display {
+  font-family: var(--font-display);
+  font-size: var(--type-card);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.text-body-copy {
+  font-size: var(--type-body);
+  line-height: 1.58;
+}
+
+.text-support-copy {
+  font-size: var(--type-support);
+  line-height: 1.55;
+}
+
+.font-handwritten {
+  font-family: var(--font-caveat), "Caveat", cursive;
+}
+
+/* Consistent Layout Container (1280px max, responsive side padding) */
 .page-shell {
-  width: min(100% - 40px, 1360px);
+  width: 100%;
+  max-width: 1280px;
   margin-inline: auto;
+  padding-inline: 20px;
 }
 
 @media (min-width: 768px) {
   .page-shell {
-    width: min(100% - 80px, 1360px);
+    padding-inline: 32px;
   }
 }
 
-/* Reference 02 — Red Architectural Environment & Reflections */
-.red-architectural-scene {
-  background: radial-gradient(
-    ellipse 90% 65% at 50% 25%,
-    #e50920 0%,
-    #a90012 35%,
-    #300007 70%,
-    #050505 100%
-  );
-}
-
-.red-vertical-column {
-  background: linear-gradient(
-    180deg,
-    rgba(229, 9, 32, 0.9) 0%,
-    rgba(169, 0, 18, 0.4) 60%,
-    rgba(5, 5, 5, 0.95) 100%
-  );
-}
-
-.dark-architectural-panel {
-  background: #0a0a0a;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    0 40px 100px -20px rgba(0, 0, 0, 0.9),
-    0 0 80px -10px rgba(169, 0, 18, 0.15);
-}
-
-.mirror-floor-gradient {
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(229, 9, 32, 0.05) 40%,
-    rgba(5, 5, 5, 0.95) 100%
-  );
-}
-
-/* Warm Orange-Red Photographic Glow */
-.warm-photo-glow {
-  background: radial-gradient(
-    circle at 60% 40%,
-    rgba(255, 90, 31, 0.15) 0%,
-    rgba(229, 9, 32, 0.12) 35%,
-    transparent 70%
-  );
-}
-
-/* Subtle Film Grain Noise Texture */
-.noise-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 99;
-  pointer-events: none;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-/* Infinite Marquee - Restrained & Elegant */
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
+@media (min-width: 1200px) {
+  .page-shell {
+    padding-inline: 48px;
   }
 }
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 35s linear infinite;
+/* Reusable Studio Card Surface */
+.studio-card {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+.studio-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
 }
 
-/* Gentle ambient pulse */
-@keyframes subtleAura {
-  0%,
-  100% {
-    opacity: 0.35;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.55;
-    transform: scale(1.04);
-  }
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-.animate-subtle-aura {
-  animation: subtleAura 8s ease-in-out infinite;
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-/* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -234,5 +247,8 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .studio-card:hover {
+    transform: none;
   }
 }

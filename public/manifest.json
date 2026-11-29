@@ -1,11 +1,11 @@
 {
-  "name": "CLOUT ADDA® — Culture Meets Creativity",
+  "name": "CLOUT ADDA® — Creative Agency",
   "short_name": "CLOUT ADDA",
-  "description": "Clout Adda is a culture-driven brand influence and experiences agency connecting brands with audiences through social media, PR, meme marketing, creators, and live experiences.",
+  "description": "Clout Adda is a culture-driven creative agency connecting brands with modern audiences through social media, PR, meme marketing, creators, and live experiences.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050505",
-  "theme_color": "#050505",
+  "background_color": "#F5F5F2",
+  "theme_color": "#E91E63",
   "icons": [
     {
       "src": "/icon.svg",

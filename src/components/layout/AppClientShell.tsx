@@ -13,12 +13,11 @@ export function AppClientShell({ children }: { children: ReactNode }) {
       <ScrollProgress />
       <Navbar />
       <PageTransition>
-        <main id="main-content" className="relative z-10 min-h-screen">
+        <main id="main-content" className="relative z-10 min-h-screen bg-[#F4F4F4]">
           {children}
         </main>
       </PageTransition>
       <Footer />
-      <div className="noise-overlay" aria-hidden="true" />
     </SmoothScrollProvider>
   );
 }

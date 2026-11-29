@@ -1,85 +1,102 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { CREATORS_LIST } from "@/data/creatorsData";
-import { RevealText } from "@/components/animation/RevealText";
 
 export function CreatorShowcaseSection() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollByCard = (direction: "left" | "right") => {
+    if (!scrollRef.current) return;
+    const distance = direction === "left" ? -320 : 320;
+    scrollRef.current.scrollBy({ left: distance, behavior: "smooth" });
+  };
+
   return (
-    <section className="relative border-b border-white/[0.08] bg-[#050505] py-28 sm:py-36 overflow-hidden">
-      <div className="page-shell relative z-10">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/[0.08] pb-8 mb-16">
+    <section className="py-16 sm:py-24 bg-[#F4F4F4]">
+      <div className="page-shell">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <span className="text-[11px] font-mono tracking-[0.25em] text-clout-red uppercase block">
-              Creator Ecosystem
+            <span className="inline-flex items-center rounded-full bg-[#BDF8EB] px-4 py-1.5 text-xs font-bold text-[#050505]">
+              Creator Network
             </span>
-            <RevealText>
-              <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl text-[#F4F0E9] font-light tracking-tight leading-[1.05]">
-                The right voice{" "}
-                <span className="font-serif-italic font-normal text-white text-[1.12em]">
-                  makes the difference.
-                </span>
-              </h2>
-            </RevealText>
+            <h2 className="mt-3 text-section-display text-[#050505]">
+              Voices That Move Audiences.
+            </h2>
           </div>
-          <div className="max-w-md">
-            <p className="text-sm text-[#AAA6A2] font-light leading-relaxed">
-              Influence is more than a vanity follower count. It is about finding a voice that fits
-              your brand, audience and message with uncompromising authenticity.
-            </p>
+
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollByCard("left")}
+                aria-label="Scroll creators left"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E3E3E3] bg-white text-[#050505] hover:border-[#050505] transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollByCard("right")}
+                aria-label="Scroll creators right"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E3E3E3] bg-white text-[#050505] hover:border-[#050505] transition-colors cursor-pointer"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
             <Link
               href="/services/influencer-marketing"
-              className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs text-white hover:text-clout-red transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#050505] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#E91E63] transition-colors"
             >
-              <span>Explore Influencer Practice</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-clout-red" />
+              <span>Creator Practice</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
 
-        {/* 5 Documented Creator Cards — High-Fashion Editorial Framing */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-          {CREATORS_LIST.map((creator, i) => (
+        <div
+          ref={scrollRef}
+          className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 no-scrollbar lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0"
+        >
+          {CREATORS_LIST.map((creator) => (
             <div
               key={creator.id}
-              className="group rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-5 transition-all duration-500 hover:border-clout-red/40 hover:bg-[#0E0E0E] flex flex-col justify-between"
-              style={{ transitionDelay: `${i * 40}ms` }}
+              className="studio-card snap-start shrink-0 w-[275px] sm:w-[295px] lg:w-auto rounded-[28px] bg-white border border-[#E3E3E3] p-4 flex flex-col justify-between"
             >
               <div>
-                {/* Portrait with Rich Orange-Red Ambient Tone */}
-                <div className="relative aspect-[3/4] w-full rounded-xl overflow-hidden mb-5 border border-white/5 bg-[#151515]">
+                <div className="relative aspect-[4/4.5] w-full rounded-[20px] overflow-hidden bg-[#F4F4F4] mb-4">
                   <img
                     src={creator.image}
                     alt={creator.name}
-                    className="h-full w-full object-cover object-center filter contrast-120 grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute top-2.5 right-2.5 rounded-full bg-black/60 px-2 py-0.5 text-[9px] font-mono tracking-wider text-white backdrop-blur-md flex items-center gap-1 border border-white/10">
-                    <CheckCircle2 className="h-2.5 w-2.5 text-clout-red" />
+                  <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#050505] shadow-sm">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#E91E63]" />
                     <span>Verified</span>
-                  </div>
+                  </span>
                 </div>
 
-                <div className="font-display text-xl text-[#F4F0E9] font-light group-hover:text-white transition-colors">
-                  {creator.name}
+                <div className="px-1">
+                  <span className="inline-block rounded-full bg-[#F4F4F4] px-2.5 py-0.5 text-[11px] font-semibold text-[#666666]">
+                    {creator.category}
+                  </span>
+                  <h3 className="mt-2 font-display text-xl font-bold text-[#050505]">
+                    {creator.name}
+                  </h3>
+                  <p className="mt-1.5 text-xs text-[#666666] leading-relaxed line-clamp-2">
+                    {creator.summary}
+                  </p>
                 </div>
-                <div className="text-[11px] font-mono text-clout-red uppercase tracking-wider mt-0.5">
-                  {creator.category}
-                </div>
-
-                <p className="mt-3 text-xs text-[#AAA6A2] font-light leading-relaxed line-clamp-3">
-                  {creator.summary}
-                </p>
               </div>
 
-              <div className="mt-6 border-t border-white/[0.08] pt-4">
-                <span className="text-[10px] font-mono uppercase text-[#827E7B] block">
+              <div className="mt-4 pt-3 border-t border-[#E3E3E3] px-1 flex items-baseline justify-between">
+                <span className="text-[11px] font-medium text-[#888888]">
                   {creator.metricLabel}
                 </span>
-                <span className="font-display text-2xl text-white font-light tracking-tight">
+                <span className="font-display text-lg font-extrabold text-[#050505]">
                   {creator.audienceMetric}
                 </span>
               </div>
@@ -87,14 +104,10 @@ export function CreatorShowcaseSection() {
           ))}
         </div>
 
-        {/* Note */}
-        <div className="mt-12 rounded-xl border border-white/[0.08] bg-[#0A0A0A]/40 p-4 text-center">
-          <p className="text-[11px] text-[#827E7B] font-light font-mono">
-            Note: Listed audience metrics are documented brochure baselines subject to
-            time-sensitive platform updates. Representation is collaborative on a
-            campaign-by-campaign basis.
-          </p>
-        </div>
+        <p className="mt-4 text-xs text-[#888888]">
+          Listed audience metrics reflect documented brochure baselines; collaborations are scoped
+          campaign-by-campaign.
+        </p>
       </div>
     </section>
   );

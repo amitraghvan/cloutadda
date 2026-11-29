@@ -1,11 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { CLOUT_CHECK_OPTIONS, type ChallengeOption } from "@/data/cloutCheckData";
-import { RevealText } from "@/components/animation/RevealText";
-import { MagneticButton } from "@/components/animation/MagneticButton";
+import { ActionButton } from "@/components/ui/ActionButton";
 
 export function CloutCheckSection() {
   const [selectedChallenge, setSelectedChallenge] = useState<ChallengeOption>(
@@ -13,51 +11,43 @@ export function CloutCheckSection() {
   );
 
   return (
-    <section className="relative border-b border-white/[0.08] bg-[#050505] py-28 sm:py-36 overflow-hidden">
-      <div className="page-shell relative z-10">
-        {/* Header */}
-        <div className="border-b border-white/[0.08] pb-8 mb-16 text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-[11px] font-mono tracking-[0.25em] text-clout-red uppercase block">
+    <section className="py-16 sm:py-24 bg-[#F4F4F4]" aria-label="Brand Diagnostic">
+      <div className="page-shell">
+        <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-12 space-y-3">
+          <span className="inline-flex items-center rounded-full bg-[#050505] px-4 py-1.5 text-xs font-semibold text-white">
             Brand Diagnostic
           </span>
-          <RevealText>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#F4F0E9] font-light tracking-tight leading-[1.05]">
-              What does your brand{" "}
-              <span className="font-serif-italic font-normal text-white text-[1.12em]">
-                need right now?
-              </span>
-            </h2>
-          </RevealText>
-          <p className="text-sm text-[#AAA6A2] font-light">
-            Select your current growth friction below to inspect our strategic diagnosis and
-            recommended capability.
+          <h2 className="text-section-display text-[#050505]">
+            What Does Your Brand Need Right Now?
+          </h2>
+          <p className="text-body-copy text-[#666666]">
+            Select your current growth challenge to see our strategic diagnosis and recommended
+            practice.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Challenge Selector Choices */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Column: Challenge Choices */}
           <div className="lg:col-span-6 space-y-3">
-            <span className="text-[10px] uppercase font-mono tracking-widest text-[#827E7B] block mb-2">
-              Select Your Current Challenge:
-            </span>
             {CLOUT_CHECK_OPTIONS.map((opt) => {
               const isSelected = selectedChallenge.id === opt.id;
               return (
                 <button
                   key={opt.id}
+                  type="button"
                   onClick={() => setSelectedChallenge(opt)}
-                  className={`w-full text-left rounded-2xl border p-5 transition-all duration-300 flex items-center justify-between ${
+                  className={`w-full text-left rounded-[22px] border p-5 transition-all duration-200 flex items-center justify-between gap-4 cursor-pointer ${
                     isSelected
-                      ? "border-clout-red bg-[#101010] shadow-[0_0_25px_rgba(229,9,32,0.15)] text-white"
-                      : "border-white/5 bg-[#0A0A0A] text-[#AAA6A2] hover:border-white/20 hover:text-[#F4F0E9]"
+                      ? "border-[#050505] bg-[#050505] text-white shadow-[0_12px_28px_rgba(5,5,5,0.12)]"
+                      : "border-[#E3E3E3] bg-white text-[#050505] hover:border-[#050505]"
                   }`}
                 >
-                  <span className="font-display text-base sm:text-lg font-light tracking-tight">
+                  <span className="font-display text-base sm:text-lg font-bold">
                     {opt.question}
                   </span>
                   <CheckCircle2
-                    className={`h-4 w-4 shrink-0 transition-opacity ${
-                      isSelected ? "text-clout-red opacity-100" : "opacity-0"
+                    className={`h-5 w-5 shrink-0 transition-opacity ${
+                      isSelected ? "text-[#25E6C1] opacity-100" : "opacity-0"
                     }`}
                   />
                 </button>
@@ -65,62 +55,55 @@ export function CloutCheckSection() {
             })}
           </div>
 
-          {/* Right Column: Architectural Diagnosis Panel */}
+          {/* Right Column: Recommendation Card */}
           <div className="lg:col-span-6">
-            <div className="sticky top-28 rounded-3xl border border-white/10 bg-[#0A0A0A] p-8 sm:p-10 shadow-2xl relative overflow-hidden transition-all duration-300">
-              <div className="absolute top-0 right-0 h-40 w-40 rounded-full bg-clout-red/10 blur-3xl pointer-events-none" />
-
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 mb-6">
-                <span className="text-[10px] uppercase font-mono tracking-widest text-clout-red">
-                  Clout Adda Diagnosis
+            <div className="rounded-[28px] sm:rounded-[32px] border border-[#E3E3E3] bg-white p-7 sm:p-10 shadow-[0_8px_28px_rgba(0,0,0,0.05)] space-y-6">
+              <div className="flex items-center justify-between border-b border-[#E3E3E3] pb-4">
+                <span className="inline-flex rounded-full bg-[#F8D1E0] px-3.5 py-1 text-xs font-bold text-[#050505]">
+                  Recommended Direction
                 </span>
-                <span className="text-[11px] font-mono text-[#AAA6A2]">Recommended Strategy</span>
+                <span className="font-handwritten text-xl text-[#E91E63]">Tailored fit ✦</span>
               </div>
 
-              {/* Diagnosis */}
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <div>
-                  <span className="text-[11px] uppercase font-mono text-[#827E7B] block mb-1">
-                    Identified Bottleneck:
+                  <span className="text-xs font-semibold text-[#888888] block mb-1">
+                    Selected Challenge
                   </span>
-                  <div className="font-display text-2xl sm:text-3xl text-[#F4F0E9] font-light leading-snug">
-                    "{selectedChallenge.question}"
-                  </div>
+                  <h3 className="font-display text-2xl font-bold text-[#050505]">
+                    &ldquo;{selectedChallenge.question}&rdquo;
+                  </h3>
                 </div>
 
-                <div className="rounded-2xl border border-white/5 bg-[#121212] p-5 space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-clout-red block">
-                    Strategic Reality
-                  </span>
-                  <p className="text-sm text-[#F4F0E9] font-light leading-relaxed">
+                <div className="rounded-2xl bg-[#F4F4F4] p-5 space-y-2">
+                  <span className="text-xs font-bold text-[#E91E63] block">Strategic Diagnosis</span>
+                  <p className="text-sm sm:text-base text-[#050505] font-medium leading-relaxed">
                     {selectedChallenge.diagnosis}
                   </p>
-                  <p className="text-xs text-[#827E7B] font-light leading-relaxed pt-2 border-t border-white/[0.06]">
+                  <p className="text-sm text-[#666666] leading-relaxed pt-2 border-t border-[#E3E3E3]">
                     {selectedChallenge.detail}
                   </p>
                 </div>
               </div>
 
-              {/* Recommendation Box */}
-              <div className="border-t border-white/[0.08] mt-8 pt-6 space-y-4">
+              <div className="pt-2 space-y-4">
                 <div>
-                  <span className="text-[10px] uppercase font-mono tracking-widest text-[#827E7B] block">
-                    Recommended Practice:
+                  <span className="text-xs font-semibold text-[#888888] block">
+                    Recommended Practice
                   </span>
-                  <div className="font-display text-2xl sm:text-3xl text-white font-normal tracking-tight mt-1">
+                  <div className="font-display text-2xl font-extrabold text-[#050505] mt-0.5">
                     {selectedChallenge.recommendedService}
                   </div>
                 </div>
 
-                <MagneticButton strength={0.15} className="w-full">
-                  <Link
-                    href={`/services/${selectedChallenge.serviceSlug}`}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-clout-red bg-clout-red py-3.5 font-mono text-xs uppercase tracking-wider text-white shadow-[0_0_25px_rgba(229,9,32,0.3)] transition-all duration-300 hover:bg-white hover:text-black"
-                  >
-                    <span>{selectedChallenge.actionText}</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </MagneticButton>
+                <ActionButton
+                  href={`/services/${selectedChallenge.serviceSlug}`}
+                  variant="primary"
+                  size="md"
+                  className="w-full justify-between"
+                >
+                  {selectedChallenge.actionText.replace(" ↗", "")}
+                </ActionButton>
               </div>
             </div>
           </div>

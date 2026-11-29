@@ -7,7 +7,14 @@ import { useEffect, useState, useRef } from "react";
 import { CloutAddaLogo } from "./CloutAddaLogo";
 import { SERVICES_LIST } from "@/data/servicesData";
 import { COMPANY_INFO } from "@/data/companyData";
-import { MagneticButton } from "@/components/animation/MagneticButton";
+
+const SERVICE_ACCENT_DOTS: Record<string, string> = {
+  "social-media-marketing": "bg-[#E91E63]",
+  "pr-meme-marketing": "bg-[#25E6C1]",
+  "influencer-marketing": "bg-[#FFDB38]",
+  "social-events-marketing": "bg-[#050505]",
+  podcasting: "bg-[#E91E63]",
+};
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -19,9 +26,7 @@ export function Navbar() {
   const currentPath = pathname || "/";
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 12);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -33,8 +38,18 @@ export function Navbar() {
         setServicesOpen(false);
       }
     }
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setServicesOpen(false);
+        setMobileMenuOpen(false);
+      }
+    }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   useEffect(() => {
@@ -42,154 +57,143 @@ export function Navbar() {
     setMobileMenuOpen(false);
   }, [currentPath]);
 
+  const navLinkClass = (active: boolean) =>
+    `px-4 py-2 rounded-full text-[15px] font-semibold transition-colors duration-200 ${
+      active
+        ? "text-[#050505] bg-[#F4F4F4]"
+        : "text-[#666666] hover:text-[#050505] hover:bg-[#F4F4F4]/70"
+    }`;
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "border-b border-white/[0.08] bg-[#050505]/85 py-3.5 backdrop-blur-xl shadow-lg"
-          : "border-b border-transparent bg-transparent py-6"
+      className={`sticky top-0 left-0 right-0 z-50 bg-white border-b border-[#E3E3E3] transition-shadow duration-200 ${
+        scrolled ? "shadow-[0_6px_24px_rgba(0,0,0,0.06)]" : ""
       }`}
     >
-      <div className="page-shell flex items-center justify-between">
-        {/* Brand Logo */}
-        <CloutAddaLogo />
+      <div className="page-shell flex h-[78px] items-center justify-between gap-4">
+        <CloutAddaLogo variant="light" />
 
-        {/* Center Desktop Navigation */}
-        <nav className="hidden items-center gap-9 md:flex" aria-label="Main Navigation">
-          <Link
-            href="/"
-            className={`text-[13px] font-normal tracking-wide transition-colors duration-200 hover:text-[#F4F0E9] ${
-              currentPath === "/" ? "text-[#F4F0E9] font-medium" : "text-[#AAA6A2]"
-            }`}
-          >
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Main Navigation">
+          <Link href="/" className={navLinkClass(currentPath === "/")}>
             Home
           </Link>
 
-          <Link
-            href="/about"
-            className={`text-[13px] font-normal tracking-wide transition-colors duration-200 hover:text-[#F4F0E9] ${
-              currentPath === "/about" ? "text-[#F4F0E9] font-medium" : "text-[#AAA6A2]"
-            }`}
-          >
+          <Link href="/about" className={navLinkClass(currentPath === "/about")}>
             About
           </Link>
 
           {/* Services Dropdown */}
-          <div className="relative" ref={dropdownRef}>
+          <div
+            className="relative"
+            ref={dropdownRef}
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+          >
             <button
-              onClick={() => setServicesOpen(!servicesOpen)}
-              onMouseEnter={() => setServicesOpen(true)}
-              className={`flex items-center gap-1.5 text-[13px] font-normal tracking-wide transition-colors duration-200 hover:text-[#F4F0E9] focus:outline-none ${
+              type="button"
+              onClick={() => setServicesOpen((prev) => !prev)}
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-[15px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E91E63] cursor-pointer ${
                 currentPath.startsWith("/services")
-                  ? "text-[#F4F0E9] font-medium"
-                  : "text-[#AAA6A2]"
+                  ? "text-[#050505] bg-[#F4F4F4]"
+                  : "text-[#666666] hover:text-[#050505] hover:bg-[#F4F4F4]/70"
               }`}
               aria-expanded={servicesOpen}
+              aria-haspopup="true"
             >
               <span>Services</span>
               <ChevronDown
-                className={`h-3 w-3 text-[#AAA6A2] transition-transform duration-300 ${
-                  servicesOpen ? "rotate-180 text-clout-red" : ""
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  servicesOpen ? "rotate-180 text-[#E91E63]" : "text-[#666666]"
                 }`}
               />
             </button>
 
             {servicesOpen && (
-              <div
-                onMouseLeave={() => setServicesOpen(false)}
-                className="absolute top-full left-1/2 mt-3 w-84 -translate-x-1/2 rounded-2xl border border-white/10 bg-[#0A0A0A]/95 p-3 shadow-2xl backdrop-blur-2xl transition-all animate-in fade-in zoom-in-95 duration-200"
-              >
-                <div className="mb-2 px-3 py-1.5 border-b border-white/[0.08] flex items-center justify-between">
-                  <span className="text-[10px] uppercase font-mono tracking-widest text-clout-red">
-                    Agency Practices
-                  </span>
-                  <Link
-                    href="/services"
-                    className="text-[11px] text-[#AAA6A2] hover:text-[#F4F0E9] transition-colors"
-                  >
-                    Overview →
-                  </Link>
-                </div>
-                <div className="space-y-1">
-                  {SERVICES_LIST.map((srv) => (
+              <div className="absolute top-full left-1/2 pt-2 -translate-x-1/2 w-[348px]">
+                <div className="rounded-3xl border border-[#E3E3E3] bg-white p-3 shadow-[0_20px_50px_rgba(0,0,0,0.12)] animate-in fade-in zoom-in-95 duration-150">
+                  <div className="mb-2 px-3 py-1.5 border-b border-[#E3E3E3] flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#888888]">Our Services</span>
                     <Link
-                      key={srv.id}
-                      href={`/services/${srv.slug}`}
-                      className={`group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-white/[0.04] ${
-                        currentPath === `/services/${srv.slug}`
-                          ? "bg-white/[0.04] border-l-2 border-clout-red"
-                          : ""
-                      }`}
+                      href="/services"
+                      className="text-xs font-semibold text-[#E91E63] hover:underline"
                     >
-                      <span className="font-mono text-xs text-clout-red/70 mt-0.5">
-                        {srv.number}
-                      </span>
-                      <div>
-                        <div className="text-xs font-medium text-[#F4F0E9] group-hover:text-white flex items-center gap-1">
-                          {srv.title}
-                          <ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity text-clout-red" />
-                        </div>
-                        <p className="mt-0.5 line-clamp-1 text-[11px] text-[#AAA6A2] font-light">
-                          {srv.shortDescription}
-                        </p>
-                      </div>
+                      View All ↗
                     </Link>
-                  ))}
+                  </div>
+                  <div className="space-y-1">
+                    {SERVICES_LIST.map((srv) => (
+                      <Link
+                        key={srv.id}
+                        href={`/services/${srv.slug}`}
+                        className={`group flex items-start gap-3 rounded-2xl p-2.5 transition-colors hover:bg-[#F4F4F4] ${
+                          currentPath === `/services/${srv.slug}` ? "bg-[#F4F4F4]" : ""
+                        }`}
+                      >
+                        <span
+                          className={`mt-1.5 h-2.5 w-2.5 rounded-full shrink-0 ${
+                            SERVICE_ACCENT_DOTS[srv.id] ?? "bg-[#E91E63]"
+                          }`}
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="text-sm font-bold text-[#050505] group-hover:text-[#E91E63] flex items-center justify-between transition-colors">
+                            <span>{srv.title}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                          </div>
+                          <p className="mt-0.5 line-clamp-1 text-xs text-[#666666]">
+                            {srv.shortDescription}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
           </div>
 
-          <Link
-            href="/work"
-            className={`text-[13px] font-normal tracking-wide transition-colors duration-200 hover:text-[#F4F0E9] ${
-              currentPath.startsWith("/work") ? "text-[#F4F0E9] font-medium" : "text-[#AAA6A2]"
-            }`}
-          >
+          <Link href="/work" className={navLinkClass(currentPath.startsWith("/work"))}>
             Work
           </Link>
 
-          <Link
-            href="/contact"
-            className={`text-[13px] font-normal tracking-wide transition-colors duration-200 hover:text-[#F4F0E9] ${
-              currentPath === "/contact" ? "text-[#F4F0E9] font-medium" : "text-[#AAA6A2]"
-            }`}
-          >
+          <Link href="/contact" className={navLinkClass(currentPath === "/contact")}>
             Contact
           </Link>
         </nav>
 
-        {/* Right CTA with Magnetic Effect */}
-        <div className="hidden items-center gap-4 md:flex">
-          <MagneticButton strength={0.22}>
-            <Link
-              href="/contact"
-              className="group relative inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-2 text-xs font-mono tracking-wider text-[#F4F0E9] backdrop-blur-sm transition-all duration-300 hover:border-clout-red hover:bg-clout-red hover:text-white hover:shadow-[0_0_25px_rgba(229,9,32,0.3)]"
-            >
-              <span>LET'S TALK</span>
-              <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </MagneticButton>
+        {/* Primary Black Pill CTA with White Icon Badge */}
+        <div className="hidden items-center md:flex">
+          <Link
+            href="/contact"
+            className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-[#050505] pl-5 pr-2 text-xs font-semibold tracking-wide text-white shadow-[0_6px_18px_rgba(5,5,5,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1b1b1b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E91E63]"
+          >
+            <span>LET&apos;S TALK</span>
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#050505] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              <ArrowUpRight className="h-4 w-4" />
+            </span>
+          </Link>
         </div>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile Hamburger */}
         <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#0A0A0A] text-[#F4F0E9] md:hidden focus:outline-none"
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E3E3E3] bg-[#F4F4F4] text-[#050505] md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E91E63]"
           aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileMenuOpen}
         >
-          {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-x-0 top-[60px] bottom-0 z-40 flex flex-col justify-between border-t border-white/10 bg-[#050505]/98 px-6 py-8 backdrop-blur-3xl md:hidden overflow-y-auto animate-in slide-in-from-top-4 duration-300">
-          <div className="space-y-6">
+        <div className="fixed inset-x-0 top-[79px] bottom-0 z-40 flex flex-col justify-between bg-white px-5 py-7 md:hidden overflow-y-auto border-t border-[#E3E3E3] animate-in slide-in-from-top-3 duration-200">
+          <div className="space-y-5">
             <Link
               href="/"
-              className={`block font-display text-2xl tracking-tight ${
-                currentPath === "/" ? "text-clout-red font-medium" : "text-[#F4F0E9] font-light"
+              className={`block font-display text-2xl font-extrabold tracking-tight ${
+                currentPath === "/" ? "text-[#E91E63]" : "text-[#050505]"
               }`}
             >
               Home
@@ -197,30 +201,37 @@ export function Navbar() {
 
             <Link
               href="/about"
-              className={`block font-display text-2xl tracking-tight ${
-                currentPath === "/about"
-                  ? "text-clout-red font-medium"
-                  : "text-[#F4F0E9] font-light"
+              className={`block font-display text-2xl font-extrabold tracking-tight ${
+                currentPath === "/about" ? "text-[#E91E63]" : "text-[#050505]"
               }`}
             >
               About
             </Link>
 
-            <div className="space-y-3 pt-2">
-              <Link
-                href="/services"
-                className="text-xs uppercase font-mono tracking-widest text-clout-red block"
-              >
-                Services Overview →
-              </Link>
-              <div className="space-y-2 pl-2">
+            <div className="space-y-3 rounded-3xl bg-[#F4F4F4] p-4">
+              <div className="flex items-center justify-between">
+                <Link
+                  href="/services"
+                  className="font-display text-lg font-extrabold text-[#050505] hover:text-[#E91E63]"
+                >
+                  Services
+                </Link>
+                <Link href="/services" className="text-xs font-semibold text-[#E91E63]">
+                  Overview ↗
+                </Link>
+              </div>
+              <div className="space-y-2 pt-1">
                 {SERVICES_LIST.map((srv) => (
                   <Link
                     key={srv.id}
                     href={`/services/${srv.slug}`}
-                    className="flex items-center gap-3 text-sm text-[#AAA6A2] hover:text-white"
+                    className="flex items-center gap-2.5 py-1.5 text-sm font-medium text-[#666666] hover:text-[#050505]"
                   >
-                    <span className="font-mono text-xs text-clout-red">{srv.number}</span>
+                    <span
+                      className={`h-2.5 w-2.5 rounded-full shrink-0 ${
+                        SERVICE_ACCENT_DOTS[srv.id] ?? "bg-[#E91E63]"
+                      }`}
+                    />
                     <span>{srv.title}</span>
                   </Link>
                 ))}
@@ -229,10 +240,8 @@ export function Navbar() {
 
             <Link
               href="/work"
-              className={`block font-display text-2xl tracking-tight ${
-                currentPath.startsWith("/work")
-                  ? "text-clout-red font-medium"
-                  : "text-[#F4F0E9] font-light"
+              className={`block font-display text-2xl font-extrabold tracking-tight ${
+                currentPath.startsWith("/work") ? "text-[#E91E63]" : "text-[#050505]"
               }`}
             >
               Work
@@ -240,26 +249,23 @@ export function Navbar() {
 
             <Link
               href="/contact"
-              className={`block font-display text-2xl tracking-tight ${
-                currentPath === "/contact"
-                  ? "text-clout-red font-medium"
-                  : "text-[#F4F0E9] font-light"
+              className={`block font-display text-2xl font-extrabold tracking-tight ${
+                currentPath === "/contact" ? "text-[#E91E63]" : "text-[#050505]"
               }`}
             >
               Contact
             </Link>
           </div>
 
-          <div className="pt-8 border-t border-white/10">
+          <div className="pt-6 border-t border-[#E3E3E3] space-y-3">
             <Link
               href="/contact"
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-clout-red py-3.5 text-center font-mono text-xs uppercase tracking-wider text-white"
+              className="flex h-13 w-full items-center justify-center gap-2 rounded-full bg-[#050505] text-sm font-semibold text-white transition-colors hover:bg-[#E91E63]"
             >
-              <span>LET'S TALK ↗</span>
+              <span>LET&apos;S TALK</span>
+              <ArrowUpRight className="h-4 w-4" />
             </Link>
-            <p className="mt-4 text-center font-mono text-xs text-[#AAA6A2] font-light">
-              {COMPANY_INFO.tagline}
-            </p>
+            <p className="text-center text-xs text-[#888888]">{COMPANY_INFO.generalEmail}</p>
           </div>
         </div>
       )}

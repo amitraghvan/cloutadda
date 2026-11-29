@@ -16,37 +16,36 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <div className="relative flex min-h-[85vh] items-center justify-center px-4 py-32 overflow-hidden bg-[#050505]">
-      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-gradient-to-b from-[#E50920]/20 to-transparent blur-[140px]" />
-
-      <div className="relative z-10 max-w-lg text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-clout-red/30 bg-clout-red/10 px-3.5 py-1 text-xs font-mono uppercase tracking-[0.2em] text-clout-red backdrop-blur-sm">
-          <span>System Interruption</span>
+    <div className="relative flex min-h-[75vh] items-center justify-center px-4 py-20 bg-[#F4F4F4]">
+      <div className="relative z-10 max-w-lg w-full rounded-[32px] bg-white border border-[#E3E3E3] p-10 sm:p-14 text-center shadow-sm">
+        <div className="inline-flex items-center gap-2 rounded-full bg-[#FFDB38]/30 px-4 py-1.5 text-xs font-semibold text-[#050505]">
+          <span>Something went wrong</span>
         </div>
 
-        <h1 className="mt-6 font-display text-3xl sm:text-4xl font-light tracking-tight text-white">
-          Unexpected Experience <span className="font-serif-italic">State</span>
+        <h1 className="mt-6 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#050505]">
+          Unexpected Page Error
         </h1>
 
-        <p className="mt-4 text-sm text-[#AAA6A2] font-light leading-relaxed">
-          An unexpected interruption occurred while rendering this view. You can reload the state
-          or return to the primary navigation index.
+        <p className="mt-3 text-sm sm:text-base text-[#666666] leading-relaxed">
+          An unexpected error occurred while loading this view. Try refreshing or return to the
+          homepage.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <button
+            type="button"
             onClick={() => reset()}
-            className="group inline-flex items-center gap-2 rounded-full border border-clout-red bg-clout-red px-6 py-3 text-xs font-mono uppercase tracking-wider text-white shadow-[0_0_25px_rgba(229,9,32,0.3)] transition-all duration-300 hover:bg-transparent hover:text-clout-red"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#E91E63] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#050505]"
           >
-            <RefreshCw className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
+            <RefreshCw className="h-4 w-4 transition-transform group-hover:rotate-180" />
             <span>Try Again</span>
           </button>
 
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-xs font-mono uppercase tracking-wider text-[#F4F0E9] transition-all duration-300 hover:border-white/40 hover:bg-white/[0.08]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E3E3E3] bg-[#F4F4F4] px-6 py-3 text-sm font-semibold text-[#050505] transition-colors hover:border-[#050505]"
           >
-            <Home className="h-3.5 w-3.5" />
+            <Home className="h-4 w-4" />
             <span>Home</span>
           </Link>
         </div>

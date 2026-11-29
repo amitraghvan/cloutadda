@@ -5,21 +5,19 @@ import Link from "next/link";
 import { ArrowUpRight, Calendar, MapPin, Users } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PORTFOLIO_LIST } from "@/data/portfolioData";
-import { RevealText } from "@/components/animation/RevealText";
-import { RevealImage } from "@/components/animation/RevealImage";
-import { MagneticButton } from "@/components/animation/MagneticButton";
+import { HomeCtaSection } from "@/components/home/HomeCtaSection";
+
+const CATEGORIES = [
+  { id: "all", label: "All Projects" },
+  { id: "Conclave & Leadership", label: "Summits & Conclaves" },
+  { id: "Creator Summit & Creator Economy", label: "Creator Economy" },
+  { id: "Business & Entrepreneurship", label: "Entrepreneurship" },
+  { id: "Fashion & Live Experience", label: "Fashion & Lifestyle" },
+  { id: "Live Music & Brand Experience", label: "Live Stadium Music" },
+];
 
 export function WorkArchiveClient() {
   const [filter, setFilter] = useState("all");
-
-  const categories = [
-    { id: "all", label: "All Projects" },
-    { id: "Conclave & Leadership", label: "Summits & Conclaves" },
-    { id: "Creator Summit & Creator Economy", label: "Creator Economy" },
-    { id: "Business & Entrepreneurship", label: "Entrepreneurship" },
-    { id: "Fashion & Live Experience", label: "Fashion & Lifestyle" },
-    { id: "Live Music & Brand Experience", label: "Live Stadium Music" },
-  ];
 
   const filteredProjects =
     filter === "all" ? PORTFOLIO_LIST : PORTFOLIO_LIST.filter((p) => p.category === filter);
@@ -27,26 +25,27 @@ export function WorkArchiveClient() {
   return (
     <>
       <PageHeader
-        badge="PORTFOLIO ARCHIVE"
-        title="Ideas are nice. Execution is"
-        italicWord="better."
-        description="Explore our documented activations, summits, stadium-scale concerts and creator gatherings. Every project is built around real culture, verified talent, and disciplined on-ground coordination."
+        badge="Selected Work"
+        title="Ideas Are Nice. Execution Is"
+        accentWord="Better."
+        description="Explore our documented summits, creator gatherings, brand activations, and stadium-scale live music experiences."
         backHref="/"
         backLabel="Back to Home"
       />
 
       {/* Filter Pills */}
-      <section className="py-8 border-b border-white/[0.08] bg-[#0A0A0A]">
+      <section className="pb-6 bg-[#F4F4F4]">
         <div className="page-shell">
-          <div className="flex flex-wrap gap-2.5">
-            {categories.map((cat) => (
+          <div className="flex flex-wrap gap-2">
+            {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
+                type="button"
                 onClick={() => setFilter(cat.id)}
-                className={`rounded-full px-5 py-2 font-mono text-xs tracking-wider transition-all duration-200 ${
+                className={`rounded-full px-5 py-2 text-xs font-semibold transition-all duration-200 ${
                   filter === cat.id
-                    ? "bg-clout-red text-white shadow-[0_0_20px_rgba(229,9,32,0.35)]"
-                    : "bg-white/[0.03] text-[#AAA6A2] border border-white/10 hover:text-white hover:border-white/20"
+                    ? "bg-[#050505] text-white"
+                    : "bg-white text-[#666666] border border-[#E3E3E3] hover:border-[#050505] hover:text-[#050505]"
                 }`}
               >
                 {cat.label}
@@ -56,128 +55,100 @@ export function WorkArchiveClient() {
         </div>
       </section>
 
-      {/* Projects Grid */}
-      <section className="py-24 sm:py-32 border-b border-white/[0.08] bg-[#050505]">
-        <div className="page-shell space-y-16">
-          {filteredProjects.map((project, idx) => (
-            <div
-              key={project.id}
-              className="group rounded-2xl border border-white/[0.08] bg-[#0A0A0A] overflow-hidden transition-all duration-500 hover:border-clout-red/50 hover:shadow-[0_0_50px_rgba(229,9,32,0.15)]"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[440px]">
-                {/* Image Column */}
-                <div className="lg:col-span-7 relative min-h-[320px] lg:min-h-full overflow-hidden">
-                  <RevealImage className="h-full w-full">
-                    <img
-                      src={project.heroImage}
-                      alt={project.title}
-                      className="absolute inset-0 h-full w-full object-cover object-center grayscale contrast-125 transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
-                    />
-                  </RevealImage>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-black/30 lg:hidden" />
-                  <div className="absolute top-4 left-4 z-10">
-                    <span className="rounded-full border border-white/20 bg-black/60 px-3.5 py-1 font-mono text-[10px] uppercase tracking-widest text-white backdrop-blur-md">
-                      {project.category}
-                    </span>
-                  </div>
+      {/* Varied Portfolio Grid */}
+      <section className="py-8 sm:py-12 bg-[#F4F4F4]">
+        <div className="page-shell grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {filteredProjects.map((project, idx) => {
+            const isFeatured = idx === 0 && filteredProjects.length > 2;
+            return (
+              <Link
+                key={project.id}
+                href={`/work/${project.slug}`}
+                className={`group studio-card rounded-[28px] bg-white border border-[#E3E3E3] overflow-hidden ${
+                  isFeatured
+                    ? "lg:col-span-12 grid grid-cols-1 lg:grid-cols-12"
+                    : "lg:col-span-6 flex flex-col"
+                }`}
+              >
+                <div
+                  className={`relative overflow-hidden ${
+                    isFeatured ? "lg:col-span-7 min-h-[280px] sm:min-h-[380px]" : "aspect-[16/10]"
+                  }`}
+                >
+                  <img
+                    src={project.heroImage}
+                    alt={project.title}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute top-4 left-4 rounded-full bg-white/95 px-3.5 py-1 text-xs font-semibold text-[#050505] shadow-sm">
+                    {project.category}
+                  </span>
                 </div>
 
-                {/* Details Column */}
-                <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-4 font-mono text-xs text-[#AAA6A2] mb-4">
+                <div
+                  className={`p-7 sm:p-9 flex flex-col justify-between gap-6 ${
+                    isFeatured ? "lg:col-span-5" : "flex-1"
+                  }`}
+                >
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#858585]">
                       {project.date && (
-                        <span className="inline-flex items-center gap-1.5">
-                          <Calendar className="h-3 w-3 text-clout-red" />
+                        <span className="inline-flex items-center gap-1">
+                          <Calendar className="h-3.5 w-3.5 text-[#E91E63]" />
                           {project.date}
                         </span>
                       )}
                       {project.venue && (
-                        <span className="inline-flex items-center gap-1.5 truncate max-w-[200px]">
-                          <MapPin className="h-3 w-3 text-clout-red" />
+                        <span className="inline-flex items-center gap-1 truncate max-w-[200px]">
+                          <MapPin className="h-3.5 w-3.5 text-[#E91E63]" />
                           {project.venue.split("·")[0]}
                         </span>
                       )}
                       {project.audience && (
-                        <span className="inline-flex items-center gap-1.5 text-white font-medium">
-                          <Users className="h-3 w-3 text-clout-red" />
+                        <span className="inline-flex items-center gap-1 font-semibold text-[#050505]">
+                          <Users className="h-3.5 w-3.5 text-[#25E6C1]" />
                           {project.audience}
                         </span>
                       )}
                     </div>
 
-                    <h3 className="font-display font-light text-2xl sm:text-3xl lg:text-4xl text-[#F4F0E9] tracking-[-0.03em] leading-tight group-hover:text-white transition-colors">
+                    <h2 className="text-card-display text-[#050505] group-hover:text-[#E91E63] transition-colors">
                       {project.title}
-                    </h3>
+                    </h2>
 
-                    <p className="mt-4 text-xs sm:text-sm text-[#AAA6A2] font-light leading-relaxed line-clamp-3">
+                    <p className="text-sm text-[#666666] leading-relaxed line-clamp-3">
                       {project.overview}
                     </p>
 
-                    {/* Documented Role */}
-                    <div className="mt-6 border-t border-white/[0.08] pt-4">
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-clout-red block mb-2">
-                        Documented Clout Adda Role:
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.cloutAddaContribution.map((item, i) => (
-                          <span
-                            key={i}
-                            className="rounded-full bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-[#F4F0E9] border border-white/10"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="flex flex-wrap gap-1.5 pt-2">
+                      {project.cloutAddaContribution.slice(0, 3).map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-full bg-[#F4F4F4] px-3 py-1 text-[11px] font-medium text-[#050505]"
+                        >
+                          {item}
+                        </span>
+                      ))}
                     </div>
                   </div>
 
-                  <div className="mt-8 pt-5 border-t border-white/[0.08] flex items-center justify-between">
-                    <span className="font-mono text-xs text-[#AAA6A2]">
+                  <div className="pt-4 border-t border-[#E3E3E3] flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#858585]">
                       Case Study 0{idx + 1}
                     </span>
-                    <Link
-                      href={`/work/${project.slug}`}
-                      className="inline-flex items-center gap-2 rounded-full bg-clout-red px-5 py-2 font-mono text-xs uppercase tracking-wider text-white transition-all duration-300 hover:bg-white hover:text-black"
-                    >
-                      <span>Explore Case Study</span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#050505] px-4 py-2 text-xs font-semibold text-white group-hover:bg-[#E91E63] transition-colors">
+                      <span>View Case Study</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
+                    </span>
                   </div>
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Closing CTA */}
-      <section className="py-28 bg-[#050505] text-center relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#E50920]/5 to-transparent" />
-
-        <div className="page-shell max-w-2xl mx-auto relative z-10">
-          <RevealText>
-            <h2 className="font-display font-light text-4xl sm:text-5xl lg:text-6xl text-[#F4F0E9] tracking-[-0.03em] leading-tight">
-              Have a project to bring to{" "}
-              <span className="font-serif-italic font-normal text-white">life?</span>
-            </h2>
-          </RevealText>
-          <p className="mt-6 text-base text-[#AAA6A2] font-light leading-relaxed">
-            Let's create your brand's next headline moment. Tell us what you're planning.
-          </p>
-          <div className="mt-10 flex justify-center">
-            <MagneticButton>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-3 rounded-full bg-clout-red px-8 py-4 font-mono text-xs uppercase tracking-widest text-white shadow-[0_0_30px_rgba(229,9,32,0.35)] transition-all duration-300 hover:bg-white hover:text-black"
-              >
-                <span>Discuss a Project</span>
-                <ArrowUpRight className="h-4 w-4" />
               </Link>
-            </MagneticButton>
-          </div>
+            );
+          })}
         </div>
       </section>
+
+      <HomeCtaSection />
     </>
   );
 }

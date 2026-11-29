@@ -4,7 +4,7 @@ import { AppClientShell } from "@/components/layout/AppClientShell";
 import { COMPANY_INFO } from "@/data/companyData";
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#F4F4F4",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -13,11 +13,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://cloutadda.com"),
   title: {
-    default: "CLOUT ADDA® — Culture Meets Creativity | Official Website",
+    default: "CLOUT ADDA® — Creative & Culture Agency",
     template: "%s | CLOUT ADDA®",
   },
   description:
-    "Clout Adda is a culture-driven brand influence and experiences agency connecting brands with modern audiences through social media marketing, PR & meme marketing, creator partnerships, stadium-grade live events, and podcasting.",
+    "Clout Adda is a culture-driven creative agency connecting brands with modern audiences through social media marketing, PR & meme marketing, creator partnerships, live events, and podcasting.",
   keywords: [
     "CLOUT ADDA",
     "Creative Agency",
@@ -42,16 +42,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://cloutadda.com",
-    title: "CLOUT ADDA® — YOUR EXPERIENCE ELEVATED.",
+    title: "CLOUT ADDA® — Make Your Brand Impossible to Ignore.",
     description:
-      "From social media and creators to PR, memes and real-world experiences, we help brands connect with people in ways they actually remember.",
+      "We connect brands with culture, creators and conversations through strategic campaigns and unforgettable experiences.",
     siteName: "CLOUT ADDA®",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CLOUT ADDA® — YOUR EXPERIENCE ELEVATED.",
+    title: "CLOUT ADDA® — Make Your Brand Impossible to Ignore.",
     description:
-      "From social media and creators to PR, memes and real-world experiences, we help brands connect with people in ways they actually remember.",
+      "We connect brands with culture, creators and conversations through strategic campaigns and unforgettable experiences.",
   },
   robots: {
     index: true,
@@ -86,7 +86,7 @@ export default function RootLayout({
     logo: "https://cloutadda.com/icon.svg",
     slogan: COMPANY_INFO.tagline,
     description:
-      "Clout Adda is a culture-driven brand influence and experiences agency connecting brands with modern audiences through social media marketing, PR & meme marketing, creator partnerships, stadium-grade live events, and podcasting.",
+      "Clout Adda is a culture-driven creative agency connecting brands with modern audiences through social media marketing, PR & meme marketing, creator partnerships, live events, and podcasting.",
     email: COMPANY_INFO.generalEmail,
     contactPoint: COMPANY_INFO.contacts.map((contact) => ({
       "@type": "ContactPoint",
@@ -98,20 +98,20 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..700;1,9..40,200..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Manrope:wght@200;300;400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#050505] text-[#F4F0E9] font-sans antialiased selection:bg-[#E50920] selection:text-white">
+      <body className="bg-[#F4F4F4] text-[#050505] font-sans antialiased selection:bg-[#E91E63] selection:text-white">
         <AppClientShell>{children}</AppClientShell>
       </body>
     </html>
