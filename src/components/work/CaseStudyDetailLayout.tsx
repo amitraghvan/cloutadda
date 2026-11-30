@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight, Calendar, CheckCircle2, MapPin, Users } from "
 import { LightboxModal } from "@/components/shared/LightboxModal";
 import { PORTFOLIO_LIST } from "@/data/portfolioData";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 
 type CaseStudy = (typeof PORTFOLIO_LIST)[number];
 
@@ -28,73 +29,73 @@ export function CaseStudyDetailLayout({
 
   return (
     <>
-      {/* Header Card */}
       <section className="pt-8 pb-8 md:pt-12 md:pb-10 bg-[#F4F4F4]">
         <div className="page-shell">
-          <div className="rounded-[28px] sm:rounded-[36px] bg-white border border-[#E3E3E3] p-7 sm:p-12 lg:p-14 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <Link
-                href="/work"
-                className="inline-flex items-center gap-2 rounded-full border border-[#E3E3E3] bg-[#F4F4F4] px-4 py-1.5 text-xs font-semibold text-[#050505] hover:border-[#050505] transition-colors group"
-              >
-                <ArrowLeft className="h-3.5 w-3.5 text-[#E91E63] transition-transform group-hover:-translate-x-0.5" />
-                <span>Back to Work</span>
-              </Link>
+          <Reveal variant="fade-up">
+            <div className="rounded-[28px] sm:rounded-[34px] bg-white border border-[#E3E3E3] p-7 sm:p-12 lg:p-14 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <Link
+                  href="/work"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#E3E3E3] bg-[#F4F4F4] px-4 py-1.5 text-xs font-semibold text-[#050505] hover:border-[#050505] transition-colors group"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5 text-[#E91E63] transition-transform group-hover:-translate-x-0.5" />
+                  <span>Back to Work</span>
+                </Link>
 
-              <span className="inline-flex items-center rounded-full bg-[#E91E63]/10 px-4 py-1.5 text-xs font-semibold text-[#E91E63]">
-                {study.category}
-              </span>
-            </div>
-
-            <div className="max-w-4xl space-y-4">
-              <h1 className="text-hero-display text-[#050505]">{study.title}</h1>
-              <p className="text-body-copy text-[#666666] max-w-3xl">{study.heroTagline}</p>
-            </div>
-
-            {/* Documented Metadata Row */}
-            {(study.date || study.venue || study.partner || study.audience) && (
-              <div className="pt-4 border-t border-[#E3E3E3] flex flex-wrap gap-6 text-xs sm:text-sm font-medium text-[#050505]">
-                {study.date && (
-                  <span className="inline-flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-[#E91E63]" />
-                    <span>{study.date}</span>
-                  </span>
-                )}
-                {study.venue && (
-                  <span className="inline-flex items-center gap-2">
-                    <MapPin className="h-4 w-4 text-[#E91E63]" />
-                    <span>{study.venue}</span>
-                  </span>
-                )}
-                {study.audience && (
-                  <span className="inline-flex items-center gap-2 font-bold">
-                    <Users className="h-4 w-4 text-[#25E6C1]" />
-                    <span>{study.audience}</span>
-                  </span>
-                )}
-                {study.partner && (
-                  <span className="text-[#666666]">Partner: {study.partner}</span>
-                )}
+                <span className="inline-flex items-center rounded-full bg-[#F8D1E0] px-4 py-1.5 text-xs font-bold text-[#050505]">
+                  {study.category}
+                </span>
               </div>
-            )}
-          </div>
+
+              <div className="max-w-4xl space-y-4">
+                <h1 className="text-hero-display text-[#050505]">{study.title}</h1>
+                <p className="text-body-copy text-[#666666] max-w-3xl">{study.heroTagline}</p>
+              </div>
+
+              {(study.date || study.venue || study.partner || study.audience) && (
+                <div className="pt-4 border-t border-[#E3E3E3] flex flex-wrap gap-6 text-xs sm:text-sm font-medium text-[#050505]">
+                  {study.date && (
+                    <span className="inline-flex items-center gap-2">
+                      <Calendar className="h-4 w-4 text-[#E91E63]" />
+                      <span>{study.date}</span>
+                    </span>
+                  )}
+                  {study.venue && (
+                    <span className="inline-flex items-center gap-2">
+                      <MapPin className="h-4 w-4 text-[#E91E63]" />
+                      <span>{study.venue}</span>
+                    </span>
+                  )}
+                  {study.audience && (
+                    <span className="inline-flex items-center gap-2 font-bold">
+                      <Users className="h-4 w-4 text-[#25E6C1]" />
+                      <span>{study.audience}</span>
+                    </span>
+                  )}
+                  {study.partner && (
+                    <span className="text-[#666666]">Partner: {study.partner}</span>
+                  )}
+                </div>
+              )}
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Hero Stage Image */}
       <section className="pb-10 bg-[#F4F4F4]">
         <div className="page-shell">
-          <div className="relative aspect-[21/9] min-h-[240px] max-h-[580px] w-full overflow-hidden rounded-[28px] sm:rounded-[36px] border border-[#E3E3E3] bg-[#050505]">
-            <img
-              src={study.heroImage}
-              alt={study.title}
-              className="h-full w-full object-cover object-center"
-            />
-          </div>
+          <Reveal variant="clip-up">
+            <div className="relative aspect-[21/9] min-h-[240px] max-h-[560px] w-full overflow-hidden rounded-[28px] sm:rounded-[34px] border border-[#E3E3E3] bg-[#050505]">
+              <img
+                src={study.heroImage}
+                alt={study.title}
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Overview & Contributions */}
       <section className="py-8 sm:py-12 bg-[#F4F4F4]">
         <div className="page-shell grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-8 space-y-6">
@@ -135,7 +136,6 @@ export function CaseStudyDetailLayout({
             </div>
           </div>
 
-          {/* Right Sidebar: Speakers / Artists */}
           <div className="lg:col-span-4 space-y-6">
             <div className="rounded-[28px] bg-[#050505] text-white p-7 sm:p-8 space-y-5">
               <div>
@@ -167,7 +167,6 @@ export function CaseStudyDetailLayout({
         </div>
       </section>
 
-      {/* Gallery */}
       <section className="py-8 sm:py-12 bg-[#F4F4F4]">
         <div className="page-shell">
           <h2 className="text-card-display text-[#050505] mb-6">Visual Gallery</h2>
@@ -193,7 +192,6 @@ export function CaseStudyDetailLayout({
         </div>
       </section>
 
-      {/* Related Projects */}
       <section className="py-10 sm:py-14 bg-[#F4F4F4]">
         <div className="page-shell">
           <div className="flex items-center justify-between mb-6">
@@ -221,7 +219,7 @@ export function CaseStudyDetailLayout({
                 </div>
                 <div className="mt-5 pt-4 border-t border-[#E3E3E3] flex items-center justify-between text-xs font-semibold text-[#050505] group-hover:text-[#E91E63]">
                   <span>View Case Study</span>
-                  <ArrowUpRight className="h-4 w-4" />
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </Link>
             ))}

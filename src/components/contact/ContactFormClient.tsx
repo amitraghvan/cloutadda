@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 import { Mail, Phone, Send, CheckCircle2 } from "lucide-react";
 import { COMPANY_INFO } from "@/data/companyData";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 
 interface FormErrors {
   name?: string;
@@ -33,6 +34,13 @@ export function ContactFormClient() {
     description: "",
   });
 
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("service");
+    if (param && SERVICES_OPTIONS.includes(param)) {
+      setFormData((prev) => ({ ...prev, service: param }));
+    }
+  }, []);
+
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -55,7 +63,9 @@ export function ContactFormClient() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setSubmitError(null);
+
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -82,7 +92,7 @@ export function ContactFormClient() {
       } finally {
         setLoading(false);
       }
-    }, 350);
+    }, 300);
   };
 
   const inputBaseClass =
@@ -92,8 +102,8 @@ export function ContactFormClient() {
     <section className="py-10 sm:py-16 bg-[#F4F4F4]">
       <div className="page-shell">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column: Contact Information */}
-          <div className="lg:col-span-5 space-y-6">
+          {/* Left Column */}
+          <Reveal variant="fade-up" className="lg:col-span-5 space-y-6">
             <div className="rounded-[28px] bg-white border border-[#E3E3E3] p-8 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 rounded-full bg-[#F8D1E0] px-3.5 py-1 text-xs font-bold text-[#050505]">
@@ -113,7 +123,6 @@ export function ContactFormClient() {
               </p>
             </div>
 
-            {/* General Desk */}
             <div className="rounded-[24px] bg-[#050505] text-white p-6 space-y-2">
               <span className="text-xs font-semibold text-[#25E6C1]">General Enquiries</span>
               <a
@@ -127,7 +136,6 @@ export function ContactFormClient() {
               </p>
             </div>
 
-            {/* Leadership Contact Cards */}
             <div className="space-y-4">
               {COMPANY_INFO.contacts.map((c, idx) => (
                 <div
@@ -164,10 +172,10 @@ export function ContactFormClient() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: White Form Card */}
-          <div className="lg:col-span-7">
+          <Reveal variant="fade-up" delay={0.1} className="lg:col-span-7">
             <div className="rounded-[28px] sm:rounded-[32px] bg-white border border-[#E3E3E3] p-7 sm:p-10 shadow-[0_8px_28px_rgba(0,0,0,0.05)]">
               {submitted ? (
                 <div className="py-12 text-center space-y-5">
@@ -395,7 +403,7 @@ export function ContactFormClient() {
                 </form>
               )}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

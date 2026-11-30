@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useEffect, useState } from "react";
-import { gsap } from "@/lib/animations/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 interface AnimatedCounterProps {
@@ -13,59 +12,70 @@ interface AnimatedCounterProps {
 }
 
 /**
- * Editorial Metric Count-Up with Progressive Enhancement.
- * - Always displays the true value on SSR and before animation fires (never shows a stuck 0).
- * - Animates smoothly once on viewport entry.
+ * Progressive-enhanced metric counter:
+ * - Renders the true value on SSR and before intersection.
+ * - Counts up once on viewport entry using IntersectionObserver + rAF.
  * - Respects prefers-reduced-motion.
  */
 export function AnimatedCounter({
   value,
   prefix = "",
   suffix = "",
-  duration = 0.65,
+  duration = 0.75,
   className = "",
 }: AnimatedCounterProps) {
-  // Initialize with the real value for immediate SSR readability
   const [displayValue, setDisplayValue] = useState(value);
   const containerRef = useRef<HTMLSpanElement>(null);
   const hasAnimatedRef = useRef(false);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
-    if (prefersReduced || hasAnimatedRef.current) {
+    if (prefersReduced || hasAnimatedRef.current || typeof window === "undefined") {
       setDisplayValue(value);
       return;
     }
 
     const el = containerRef.current;
-    if (!el) return;
+    if (!el || !("IntersectionObserver" in window)) return;
 
-    const counterObj = { count: 0 };
+    let rafId = 0;
 
-    const anim = gsap.to(counterObj, {
-      count: value,
-      duration,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: el,
-        start: "top 88%",
-        once: true,
-        onEnter: () => {
-          setDisplayValue(0);
-        },
-      },
-      onUpdate: () => {
-        setDisplayValue(Math.floor(counterObj.count));
-      },
-      onComplete: () => {
-        setDisplayValue(value);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry?.isIntersecting || hasAnimatedRef.current) return;
+
         hasAnimatedRef.current = true;
+        observer.disconnect();
+
+        const start = performance.now();
+        const totalMs = duration * 1000;
+
+        const tick = (now: number) => {
+          const elapsed = now - start;
+          const progress = Math.min(1, elapsed / totalMs);
+          // Ease out cubic
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setDisplayValue(Math.round(eased * value));
+
+          if (progress < 1) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            setDisplayValue(value);
+          }
+        };
+
+        setDisplayValue(0);
+        rafId = requestAnimationFrame(tick);
       },
-    });
+      { threshold: 0.25 },
+    );
+
+    observer.observe(el);
 
     return () => {
-      if (anim.scrollTrigger) anim.scrollTrigger.kill();
-      anim.kill();
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, [value, duration, prefersReduced]);
 

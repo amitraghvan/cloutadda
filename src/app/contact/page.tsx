@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact CLOUT ADDA®",
     description:
-      "Tell us the idea. We'll bring the energy. Direct contact with our creative and business leadership.",
+      "Let's make something happen. Direct contact with our creative and business leadership.",
     url: "https://cloutadda.com/contact",
     type: "website",
   },

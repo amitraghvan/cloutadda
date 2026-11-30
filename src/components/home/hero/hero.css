@@ -1,0 +1,90 @@
+/* Scoped styles for Clout Adda Hero V2 — The Internet Has Entered The Chat */
+
+.hero-shell {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 640px) {
+  .hero-shell {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-shell {
+    padding-inline: 32px;
+  }
+}
+
+/* Confident oversized editorial headline scale */
+.hero-v2-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 5.65vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+/* Seamless right-to-left services typography ticker */
+@keyframes heroV2Ticker {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Restrained gentle object float */
+@keyframes heroV2Float {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0px) rotate(-1.2deg);
+  }
+  50% {
+    transform: translate3d(0px, -8px, 0px) rotate(0.8deg);
+  }
+}
+
+.hero-v2-ticker-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.hero-v2-ticker-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  will-change: transform;
+  animation: heroV2Ticker 36s linear infinite;
+}
+
+.hero-v2-ticker-viewport:hover .hero-v2-ticker-track,
+.hero-v2-ticker-viewport:focus-within .hero-v2-ticker-track {
+  animation-play-state: paused;
+}
+
+.hero-v2-float {
+  animation: heroV2Float 8.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-v2-ticker-track {
+    animation: none !important;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 18px;
+  }
+
+  .hero-v2-ticker-dup {
+    display: none !important;
+  }
+
+  .hero-v2-float {
+    animation: none !important;
+  }
+}

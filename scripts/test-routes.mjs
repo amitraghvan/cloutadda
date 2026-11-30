@@ -3,13 +3,13 @@ const PORT = process.env.PORT || 3000;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 const ROUTES_TO_TEST = [
-  { path: "/", expectedText: "Impossible" },
+  { path: "/", expectedText: "GROUP CHAT." },
   { path: "/about", expectedText: "Five-Discipline Framework" },
   { path: "/services", expectedText: "Good Ideas Deserve Great" },
   { path: "/services/social-media-marketing", expectedText: "Social Media Marketing" },
-  { path: "/services/pr-meme-marketing", expectedText: "Strategic Meme Marketing" },
+  { path: "/services/pr-meme-marketing", expectedText: "Meme Lab" },
   { path: "/services/influencer-marketing", expectedText: "Verified Creators" },
-  { path: "/services/social-events-marketing", expectedText: "Social Events" },
+  { path: "/services/social-events-marketing", expectedText: "Moment People" },
   { path: "/services/podcasting", expectedText: "Branded Podcasting" },
   { path: "/work", expectedText: "Selected Work" },
   { path: "/work/leadership-summit", expectedText: "Leadership Summit" },

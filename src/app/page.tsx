@@ -33,34 +33,34 @@ export default function HomePage() {
       {/* 01: Hero */}
       <HeroSection />
 
-      {/* 02: Trust & Performance */}
+      {/* 02: Trust Signals */}
       <NumbersSection />
 
-      {/* 03: Who We Are */}
+      {/* 03: Interactive Who We Are & Five Pillars */}
       <WhoWeAreSection />
 
-      {/* 04: Pastel Services Grid */}
+      {/* 05: Pastel Services Bento Grid */}
       <ServicesOverviewSection />
 
-      {/* 05: Black Process Section */}
+      {/* 06: Connected Black Process Section */}
       <HowWeWorkSection />
 
-      {/* 06: Why Clout Adda (2x2 Pastel Grid) */}
+      {/* 07: Why Clout Adda (2x2 Pastel Grid) */}
       <WhyCloutAddaSection />
 
-      {/* 07: Selected Work / Case Studies */}
+      {/* 08: Selected Work with Working Filters */}
       <SelectedWorkSection />
 
-      {/* 08: Creator Network */}
+      {/* 09: Creator Network */}
       <CreatorShowcaseSection />
 
-      {/* 09: Interactive Brand Diagnostic */}
+      {/* 10: Interactive Brand Diagnostic */}
       <CloutCheckSection />
 
-      {/* 10: FAQ */}
+      {/* 11: FAQ */}
       <HomeFaqSection />
 
-      {/* 11: Custom Engagement & Final CTA */}
+      {/* 12: Custom Engagement & Final CTA */}
       <HomeCtaSection />
     </>
   );

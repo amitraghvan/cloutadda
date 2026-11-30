@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight, Instagram, Youtube, Linkedin } from "lucide-react";
+import { Instagram, Youtube, Linkedin } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ContentFormatSelector } from "@/components/services/ContentFormatSelector";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
+import { StaggerGroup, StaggerItem, Reveal } from "@/components/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Social Media Marketing | Strategic Presence & Growth",
@@ -22,29 +22,43 @@ export const metadata: Metadata = {
 };
 
 const DELIVERABLES = [
+  { title: "Content Strategy", desc: "Defining voice, content pillars, and narrative direction." },
+  { title: "Short-Form Reels", desc: "Hook-first vertical storytelling native to social feeds." },
+  { title: "Swipeable Carousels", desc: "Structured visual breakdowns built for saves." },
+  { title: "Brand Storytelling", desc: "Humanized stories showcasing makers and culture." },
+  { title: "Platform-Native Content", desc: "Tailoring every format for Instagram, YouTube, and LinkedIn." },
+  { title: "Campaign Creatives", desc: "Cohesive launch visuals and announcement assets." },
+  { title: "Content Calendar & Planning", desc: "Consistent publishing cadence and topic balance." },
+  { title: "Performance Review", desc: "Evaluating saves, shares, sentiment, and response." },
+];
+
+const WORKFLOW_STAGES = [
+  { num: "01", title: "Audit & Voice", desc: "Review current feeds, audience expectations, and tone." },
+  { num: "02", title: "Pillar Architecture", desc: "Structure monthly themes across formats and channels." },
+  { num: "03", title: "Production & Copy", desc: "Script, shoot, design, and edit platform-ready stories." },
+  { num: "04", title: "Publish & Refine", desc: "Engage communities and sharpen future content sprints." },
+];
+
+const WHY_IT_WORKS = [
   {
-    title: "Social Media Strategy",
-    description: "Narrative hooks, tone of voice, visual identity pillars, and growth goals.",
+    title: "Consistency",
+    desc: "Steady storytelling builds familiarity over time instead of sporadic campaign bursts.",
+    bg: "bg-[#F8D1E0]",
   },
   {
-    title: "Audience & Competitor Research",
-    description: "Uncovering subcultures and whitespace to anchor compelling content angles.",
+    title: "Audience Relevance",
+    desc: "Every piece speaks directly to what your audience cares about, not internal announcements.",
+    bg: "bg-[#FFF2BF]",
   },
   {
-    title: "Content Planning & Calendaring",
-    description: "Balanced publishing cadence across educational, cultural, and product stories.",
+    title: "Brand Recall",
+    desc: "Distinctive visual identity and clear voice help people recognize your brand mid-scroll.",
+    bg: "bg-[#BDF8EB]",
   },
   {
-    title: "Content Creation & Production",
-    description: "Studio video, motion graphics, carousels, and copywriting built for retention.",
-  },
-  {
-    title: "Platform-Specific Storytelling",
-    description: "Tailoring core ideas natively for Instagram, YouTube, and LinkedIn.",
-  },
-  {
-    title: "Performance & Growth Review",
-    description: "Tracking saves, shares, reach velocity, and sentiment to guide every sprint.",
+    title: "Platform-Native Communication",
+    desc: "Instagram, YouTube, and LinkedIn each have their own rhythm—we design for each.",
+    bg: "bg-white border border-[#E3E3E3]",
   },
 ];
 
@@ -77,73 +91,70 @@ export default function SocialMediaMarketingPage() {
         number="01"
         title="Your Brand Deserves More Than Another"
         accentWord="Post."
-        description="We bring strategy, creative content and consistent storytelling together so audiences actually stop, engage, and remember your brand."
+        description="We bring strategy, creative content and consistent storytelling together so audiences actually stop, engage and remember your brand."
         backHref="/services"
         backLabel="All Services"
         accentColor="pink"
+        ctaHref="/contact?service=Social%20Media%20Marketing"
+        ctaLabel="Let's Build Your Social Presence"
+        highlights={[
+          "Instagram, YouTube & LinkedIn",
+          "Reels, Carousels & Brand Storytelling",
+          "Strategy, Production & Monthly Review",
+        ]}
+        visual={
+          <svg viewBox="0 0 88 88" className="h-16 w-16" fill="none" aria-hidden="true">
+            <rect
+              x="12"
+              y="10"
+              width="48"
+              height="64"
+              rx="12"
+              fill="#FFFFFF"
+              stroke="#050505"
+              strokeWidth="2.5"
+            />
+            <rect
+              x="20"
+              y="20"
+              width="32"
+              height="24"
+              rx="6"
+              fill="#FFDB38"
+              stroke="#050505"
+              strokeWidth="2"
+            />
+            <circle cx="66" cy="24" r="12" fill="#E91E63" stroke="#050505" strokeWidth="2.5" />
+            <path d="M66 19V29M61 24H71" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
+        }
       />
 
-      {/* Core Deliverables */}
+      {/* What We Deliver */}
       <section className="py-10 sm:py-16 bg-[#F4F4F4]">
         <div className="page-shell">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-            <div>
-              <h2 className="text-section-display text-[#050505]">What We Deliver.</h2>
-              <p className="mt-2 text-support-copy text-[#666666]">
-                Full-stack social infrastructure built for compounding brand presence.
-              </p>
-            </div>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 self-start rounded-full bg-[#050505] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#E91E63] transition-colors"
-            >
-              <span>Discuss Your Social Goals</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
+          <div className="max-w-2xl mb-8">
+            <h2 className="text-secondary-display text-[#050505]">What We Deliver.</h2>
+            <p className="mt-2 text-body-copy text-[#666666]">
+              A complete social content system built around clarity and consistency.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {DELIVERABLES.map((item, idx) => (
-              <div
-                key={item.title}
-                className="studio-card rounded-[24px] bg-white border border-[#E3E3E3] p-7 flex flex-col justify-between"
-              >
-                <span className="inline-flex h-8 w-10 items-center justify-center rounded-xl bg-[#F4F4F4] text-xs font-bold text-[#E91E63]">
-                  0{idx + 1}
-                </span>
-                <div className="mt-6">
-                  <h3 className="font-display text-xl font-bold text-[#050505]">{item.title}</h3>
-                  <p className="mt-2 text-sm text-[#666666] leading-relaxed">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Platforms */}
-      <section className="py-10 sm:py-16 bg-[#F4F4F4]">
-        <div className="page-shell">
-          <h2 className="text-section-display text-[#050505] mb-8">Core Platforms.</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PLATFORMS.map((plt) => {
-              const Icon = plt.icon;
-              return (
-                <div
-                  key={plt.name}
-                  className="studio-card rounded-[28px] bg-white border border-[#E3E3E3] p-8 space-y-4"
-                >
-                  <span
-                    className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${plt.badge}`}
-                  >
-                    <Icon className="h-6 w-6" />
+              <StaggerItem key={item.title}>
+                <div className="studio-card h-full rounded-[24px] bg-white border border-[#E3E3E3] p-6 flex flex-col justify-between">
+                  <span className="inline-flex h-8 w-10 items-center justify-center rounded-xl bg-[#F8D1E0] text-xs font-bold text-[#050505]">
+                    0{idx + 1}
                   </span>
-                  <h3 className="font-display text-2xl font-bold text-[#050505]">{plt.name}</h3>
-                  <p className="text-sm text-[#666666] leading-relaxed">{plt.desc}</p>
+                  <div className="mt-5">
+                    <h3 className="font-display text-lg font-bold text-[#050505]">{item.title}</h3>
+                    <p className="mt-1.5 text-sm text-[#666666] leading-relaxed">{item.desc}</p>
+                  </div>
                 </div>
-              );
-            })}
-          </div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
         </div>
       </section>
 
@@ -151,6 +162,80 @@ export default function SocialMediaMarketingPage() {
       <section className="py-10 sm:py-16 bg-[#F4F4F4]">
         <div className="page-shell">
           <ContentFormatSelector />
+        </div>
+      </section>
+
+      {/* From Content to Consistent Brand Presence */}
+      <section className="py-10 sm:py-16 bg-[#F4F4F4]">
+        <div className="page-shell">
+          <Reveal variant="fade-up">
+            <div className="rounded-[28px] sm:rounded-[34px] bg-[#050505] text-white p-8 sm:p-12">
+              <div className="max-w-2xl mb-8 space-y-2">
+                <span className="inline-block rounded-full bg-[#E91E63] px-3.5 py-1 text-xs font-semibold text-white">
+                  Process
+                </span>
+                <h2 className="text-secondary-display text-white">
+                  From Content to Consistent Brand Presence.
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {WORKFLOW_STAGES.map((st) => (
+                  <div
+                    key={st.num}
+                    className="rounded-2xl border border-white/10 bg-white/[0.06] p-6 space-y-3"
+                  >
+                    <span className="text-xs font-bold text-[#FFDB38]">{st.num}</span>
+                    <h3 className="font-display text-xl font-bold text-white">{st.title}</h3>
+                    <p className="text-sm text-white/75 leading-relaxed">{st.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Platforms & Why It Works */}
+      <section className="py-10 sm:py-16 bg-[#F4F4F4]">
+        <div className="page-shell space-y-12">
+          <div>
+            <h2 className="text-secondary-display text-[#050505] mb-8">Why It Works.</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {WHY_IT_WORKS.map((card) => (
+                <div
+                  key={card.title}
+                  className={`studio-card rounded-[24px] p-6 flex flex-col justify-between min-h-[180px] ${card.bg}`}
+                >
+                  <h3 className="font-display text-xl font-bold text-[#050505]">{card.title}</h3>
+                  <p className="mt-3 text-sm text-[#050505]/80 leading-relaxed">{card.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-secondary-display text-[#050505] mb-8">Core Platforms.</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {PLATFORMS.map((plt) => {
+                const Icon = plt.icon;
+                return (
+                  <div
+                    key={plt.name}
+                    className="studio-card rounded-[28px] bg-white border border-[#E3E3E3] p-8 space-y-4"
+                  >
+                    <span
+                      className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${plt.badge}`}
+                    >
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <h3 className="font-display text-2xl font-bold text-[#050505]">{plt.name}</h3>
+                    <p className="text-sm text-[#666666] leading-relaxed">{plt.desc}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 

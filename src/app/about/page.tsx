@@ -4,6 +4,7 @@ import { ArrowUpRight, Target, Compass, ShieldCheck, Mail, Phone } from "lucide-
 import { PageHeader } from "@/components/layout/PageHeader";
 import { COMPANY_INFO } from "@/data/companyData";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
+import { StaggerGroup, StaggerItem, Reveal } from "@/components/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "About Us | Creative & Culture Agency",
@@ -95,67 +96,79 @@ export default function AboutPage() {
         description="Clout Adda brings together brands, creativity, creators and culture—helping modern companies earn genuine attention across feeds and real-world stages."
         backHref="/"
         backLabel="Back to Home"
+        highlights={[
+          "500M+ Organic Views Delivered",
+          "50+ Companies & Institutions Served",
+          "500+ Verified Creators Across 10+ Verticals",
+        ]}
+        stickerNote="Culture first ✦"
       />
 
       {/* Brand Manifesto & Agency Intro */}
       <section className="py-10 sm:py-16 bg-[#F4F4F4]">
         <div className="page-shell grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-7 rounded-[28px] bg-white border border-[#E3E3E3] p-8 sm:p-12 flex flex-col justify-between gap-8">
-            <div className="space-y-5">
-              <span className="inline-flex items-center rounded-full bg-[#050505] px-3.5 py-1 text-xs font-semibold text-white">
-                Our Manifesto
-              </span>
-              <h2 className="text-secondary-display text-[#050505]">
-                People scroll past ads. They remember what makes them feel something.
-              </h2>
-              <p className="text-body-copy text-[#666666]">{COMPANY_INFO.manifesto.copy}</p>
-            </div>
+          <Reveal variant="fade-up" className="lg:col-span-7">
+            <div className="h-full rounded-[28px] bg-white border border-[#E3E3E3] p-8 sm:p-12 flex flex-col justify-between gap-8">
+              <div className="space-y-5">
+                <span className="inline-flex items-center rounded-full bg-[#050505] px-3.5 py-1 text-xs font-semibold text-white">
+                  Our Manifesto
+                </span>
+                <h2 className="text-secondary-display text-[#050505]">
+                  People scroll past ads. They remember what makes them feel something.
+                </h2>
+                <p className="text-body-copy text-[#666666]">{COMPANY_INFO.manifesto.copy}</p>
+              </div>
 
-            <div className="pt-6 border-t border-[#E3E3E3] flex flex-wrap gap-8">
-              <div>
-                <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#050505]">
-                  500M+
+              <div className="pt-6 border-t border-[#E3E3E3] flex flex-wrap gap-8">
+                <div>
+                  <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#050505]">
+                    500M+
+                  </div>
+                  <div className="text-xs font-semibold text-[#666666] mt-0.5">
+                    Total Views Delivered
+                  </div>
                 </div>
-                <div className="text-xs font-semibold text-[#666666] mt-0.5">
-                  Total Views Delivered
+                <div>
+                  <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#050505]">
+                    50+
+                  </div>
+                  <div className="text-xs font-semibold text-[#666666] mt-0.5">
+                    Companies Served
+                  </div>
                 </div>
-              </div>
-              <div>
-                <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#050505]">
-                  50+
-                </div>
-                <div className="text-xs font-semibold text-[#666666] mt-0.5">Companies Served</div>
-              </div>
-              <div>
-                <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#050505]">
-                  500+
-                </div>
-                <div className="text-xs font-semibold text-[#666666] mt-0.5">
-                  Verified Creators
+                <div>
+                  <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#050505]">
+                    500+
+                  </div>
+                  <div className="text-xs font-semibold text-[#666666] mt-0.5">
+                    Verified Creators
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-5 rounded-[28px] overflow-hidden bg-[#050505] text-white relative min-h-[340px] flex flex-col justify-end p-8">
-            <img
-              src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1200&auto=format&fit=crop"
-              alt="Clout Adda live stage and audience energy"
-              className="absolute inset-0 h-full w-full object-cover opacity-55"
-            />
-            <div
-              className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent"
-              aria-hidden="true"
-            />
-            <div className="relative z-10 space-y-2">
-              <span className="inline-block rounded-full bg-[#E91E63] px-3 py-1 text-xs font-semibold text-white">
-                Our Formula
-              </span>
-              <p className="font-display text-xl sm:text-2xl font-bold leading-snug">
-                Brands. Creators. Content. Culture. Conversations. Experiences.
-              </p>
+          <Reveal variant="clip-up" className="lg:col-span-5">
+            <div className="h-full rounded-[28px] overflow-hidden bg-[#050505] text-white relative min-h-[340px] flex flex-col justify-end p-8">
+              <img
+                src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1200&auto=format&fit=crop"
+                alt="Clout Adda live stage and audience energy"
+                className="absolute inset-0 h-full w-full object-cover opacity-55"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent"
+                aria-hidden="true"
+              />
+              <div className="relative z-10 space-y-2">
+                <span className="inline-block rounded-full bg-[#E91E63] px-3 py-1 text-xs font-semibold text-white">
+                  Our Formula
+                </span>
+                <p className="font-display text-xl sm:text-2xl font-bold leading-snug">
+                  Brands. Creators. Content. Culture. Conversations. Experiences.
+                </p>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -178,24 +191,23 @@ export default function AboutPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {DISCIPLINES.map((disc, idx) => (
-              <div
-                key={disc.name}
-                className="studio-card rounded-[24px] bg-white border border-[#E3E3E3] p-6 flex flex-col justify-between min-h-[180px]"
-              >
-                <span
-                  className={`inline-flex h-8 w-10 items-center justify-center rounded-xl text-xs font-extrabold ${disc.color}`}
-                >
-                  0{idx + 1}
-                </span>
-                <div className="mt-6">
-                  <h3 className="font-display text-xl font-bold text-[#050505]">{disc.name}</h3>
-                  <p className="mt-1.5 text-sm text-[#666666] leading-relaxed">{disc.desc}</p>
+              <StaggerItem key={disc.name}>
+                <div className="studio-card h-full rounded-[24px] bg-white border border-[#E3E3E3] p-6 flex flex-col justify-between min-h-[180px]">
+                  <span
+                    className={`inline-flex h-8 w-10 items-center justify-center rounded-xl text-xs font-extrabold ${disc.color}`}
+                  >
+                    0{idx + 1}
+                  </span>
+                  <div className="mt-6">
+                    <h3 className="font-display text-xl font-bold text-[#050505]">{disc.name}</h3>
+                    <p className="mt-1.5 text-sm text-[#666666] leading-relaxed">{disc.desc}</p>
+                  </div>
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
@@ -203,34 +215,37 @@ export default function AboutPage() {
       <section className="py-10 sm:py-16 bg-[#F4F4F4]">
         <div className="page-shell">
           <h2 className="text-secondary-display text-[#050505] mb-8">How We Think.</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {PRINCIPLES.map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.num}
-                  className={`studio-card rounded-[28px] p-8 flex flex-col justify-between ${item.bg}`}
-                >
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#050505]">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="text-xs font-bold text-[#050505]/70">{item.num}</span>
+                <StaggerItem key={item.num}>
+                  <div
+                    className={`studio-card h-full rounded-[28px] p-8 flex flex-col justify-between ${item.bg}`}
+                  >
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#050505]">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="text-xs font-bold text-[#050505]/70">{item.num}</span>
+                    </div>
+                    <div>
+                      <h3 className="font-display text-2xl font-bold text-[#050505]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm text-[#050505]/80 leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-display text-2xl font-bold text-[#050505]">{item.title}</h3>
-                    <p className="mt-2.5 text-sm text-[#050505]/80 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
-      {/* Arched Leadership Cards (Verified People Only, Original Vector Avatars) */}
+      {/* Arched Leadership Cards */}
       <section className="py-10 sm:py-16 bg-[#F4F4F4]">
         <div className="page-shell">
           <div className="max-w-2xl mx-auto text-center mb-10 space-y-2">
@@ -251,9 +266,8 @@ export default function AboutPage() {
               return (
                 <div
                   key={person.name}
-                  className="studio-card rounded-[28px] bg-white border border-[#E3E3E3] p-6 sm:p-8 flex flex-col items-center text-center space-y-5"
+                  className="group studio-card rounded-[28px] bg-white border border-[#E3E3E3] p-6 sm:p-8 flex flex-col items-center text-center space-y-5"
                 >
-                  {/* Motion7-Inspired Arched Upper Profile Frame */}
                   <div
                     className={`relative w-full max-w-[260px] aspect-[4/4.3] rounded-t-full rounded-b-[24px] border-4 border-white shadow-[0_12px_30px_rgba(0,0,0,0.08)] flex flex-col items-center justify-center overflow-hidden ${
                       isFirst ? "bg-[#F8D1E0]" : "bg-[#BDF8EB]"
@@ -262,7 +276,7 @@ export default function AboutPage() {
                     <span className="font-handwritten text-xl text-[#050505]/70 mb-2">
                       {isFirst ? "Operations & Growth ✦" : "Campaign Strategy ✦"}
                     </span>
-                    <div className="h-24 w-24 rounded-full bg-white border-2 border-[#050505] flex items-center justify-center font-display text-3xl font-extrabold text-[#050505] shadow-sm">
+                    <div className="h-24 w-24 rounded-full bg-white border-2 border-[#050505] flex items-center justify-center font-display text-3xl font-extrabold text-[#050505] shadow-sm transition-transform duration-300 group-hover:scale-105">
                       {getInitials(person.name)}
                     </div>
                   </div>
