@@ -45,11 +45,11 @@ const ROUTES = [
   },
   {
     path: "/work/myntra-glamfest",
-    schemas: ["Organization", "WebSite", "BreadcrumbList", "Event"],
+    schemas: ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
   },
   {
     path: "/work/coke-studio-bharat",
-    schemas: ["Organization", "WebSite", "BreadcrumbList", "Event"],
+    schemas: ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
   },
   { path: "/contact", schemas: ["Organization", "WebSite", "BreadcrumbList", "ContactPage"] },
 ];

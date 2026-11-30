@@ -8,10 +8,10 @@ import { buildBreadcrumbSchema, buildCaseStudySchema } from "@/lib/structured-da
 const study = PORTFOLIO_LIST.find((p) => p.slug === "bizfluence-2")!;
 const CASE_PATH = "/work/bizfluence-2";
 const CASE_DESCRIPTION =
-  "Documented execution of Bizfluence 2.0 featuring founders and business leaders including Shantanu Deshpande, L. V. Navaneeth, Vivek Law and Sohrab Sitaram.";
+  "Documented execution of our Business & Entrepreneurship Forum featuring founders and media leaders including Shantanu Deshpande, L. V. Navaneeth, Vivek Law and Sohrab Sitaram.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Bizfluence 2.0 Case Study",
+  title: study.title,
   description: CASE_DESCRIPTION,
   path: CASE_PATH,
   ogImage: study.heroImage,

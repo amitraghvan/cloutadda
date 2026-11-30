@@ -8,7 +8,7 @@ import { ORGANIZATION_ID, buildBreadcrumbSchema } from "@/lib/structured-data";
 export const metadata: Metadata = buildPageMetadata({
   title: "Selected Work & Case Studies",
   description:
-    "Explore Clout Adda's documented execution across national conclaves, creator summits and live music brand experiences including Coke Studio Bharat × LPU, Myntra Glamfest and InstaConfluence.",
+    "Explore Clout Adda's documented execution across national leadership conclaves, creator forums, entrepreneurship symposiums, youth fashion showcases and live music experiences.",
   path: "/work",
 });
 

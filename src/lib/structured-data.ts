@@ -173,6 +173,7 @@ export function buildCaseStudySchema({
     creator: {
       "@id": ORGANIZATION_ID,
     },
+    ...(partner ? { sponsor: { "@type": "Organization", name: partner } } : {}),
     ...(date ? { dateCreated: date } : {}),
   };
 }

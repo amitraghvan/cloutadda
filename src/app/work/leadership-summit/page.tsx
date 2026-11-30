@@ -8,10 +8,10 @@ import { buildBreadcrumbSchema, buildCaseStudySchema } from "@/lib/structured-da
 const study = PORTFOLIO_LIST.find((p) => p.slug === "leadership-summit")!;
 const CASE_PATH = "/work/leadership-summit";
 const CASE_DESCRIPTION =
-  "Documented execution of Leadership Summit convening national thought-leaders Jaya Kishori, Khan Sir, Smriti Irani, Anurag Thakur and Suresh Prabhu.";
+  "Documented execution of Clout Adda's National Leadership & Policy Conclave convening leaders Jaya Kishori, Khan Sir, Smriti Irani, Anurag Thakur and Suresh Prabhu.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Leadership Summit Case Study",
+  title: study.title,
   description: CASE_DESCRIPTION,
   path: CASE_PATH,
   ogImage: study.heroImage,

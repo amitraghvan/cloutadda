@@ -12,11 +12,11 @@ const ROUTES_TO_TEST = [
   { path: "/services/social-events-marketing", expectedText: "Moment People" },
   { path: "/services/podcasting", expectedText: "Branded Podcasting" },
   { path: "/work", expectedText: "Selected Work" },
-  { path: "/work/leadership-summit", expectedText: "Leadership Summit" },
-  { path: "/work/instaconfluence", expectedText: "InstaConfluence" },
-  { path: "/work/bizfluence-2", expectedText: "Bizfluence 2.0" },
-  { path: "/work/myntra-glamfest", expectedText: "Myntra Glamfest" },
-  { path: "/work/coke-studio-bharat", expectedText: "Coke Studio Bharat" },
+  { path: "/work/leadership-summit", expectedText: "National Leadership &amp; Policy Conclave" },
+  { path: "/work/instaconfluence", expectedText: "Creator &amp; Digital Culture Confluence" },
+  { path: "/work/bizfluence-2", expectedText: "Business &amp; Entrepreneurship Forum" },
+  { path: "/work/myntra-glamfest", expectedText: "Youth Fashion &amp; Lifestyle Experience" },
+  { path: "/work/coke-studio-bharat", expectedText: "Indian Music &amp; Cultural Showcase" },
   { path: "/contact", expectedText: "Something Happen" },
 ];
 

@@ -12,7 +12,7 @@ export function MyntraGlamfestView() {
       study={study}
       related={related}
       rosterTitle="Headline Performer"
-      thematicNote="Campus fashion and live concert experience in partnership with Myntra & LPU."
+      thematicNote="Youth fashion and live concert experience executed in collaboration with Myntra."
     />
   );
 }

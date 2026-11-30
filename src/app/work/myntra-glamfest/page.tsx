@@ -8,10 +8,10 @@ import { buildBreadcrumbSchema, buildCaseStudySchema } from "@/lib/structured-da
 const study = PORTFOLIO_LIST.find((p) => p.slug === "myntra-glamfest")!;
 const CASE_PATH = "/work/myntra-glamfest";
 const CASE_DESCRIPTION =
-  "Documented execution of Myntra Glamfest × LPU featuring headline live artist Farhan Akhtar staged at Baldev Raj Mittal Unipolis.";
+  "Documented execution of our Youth Fashion & Lifestyle Experience in collaboration with Myntra featuring headline live performance by Farhan Akhtar.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Myntra Glamfest × LPU Case Study",
+  title: study.title,
   description: CASE_DESCRIPTION,
   path: CASE_PATH,
   ogImage: study.heroImage,
@@ -31,7 +31,6 @@ export default function MyntraGlamfestPage() {
     path: CASE_PATH,
     image: study.heroImage,
     date: "2026-04-13",
-    venue: study.venue,
     partner: study.partner,
     category: study.category,
   });

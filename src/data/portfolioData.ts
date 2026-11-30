@@ -1,4 +1,4 @@
-interface CaseStudyItem {
+export interface CaseStudyItem {
   id: string;
   slug: string;
   title: string;
@@ -17,11 +17,51 @@ interface CaseStudyItem {
   accentColor: string;
 }
 
+/**
+ * Internal portfolio naming reference mapping legacy brochure titles to public display titles.
+ * Maintained internally for continuity; public UI renders `PORTFOLIO_LIST[].title`.
+ */
+export const PORTFOLIO_RENAMING_MAP: Record<
+  string,
+  { internalId: string; slug: string; previousTitle: string; publicTitle: string }
+> = {
+  "leadership-summit": {
+    internalId: "leadership-summit",
+    slug: "leadership-summit",
+    previousTitle: "Leadership Summit",
+    publicTitle: "National Leadership & Policy Conclave",
+  },
+  instaconfluence: {
+    internalId: "instaconfluence",
+    slug: "instaconfluence",
+    previousTitle: "InstaConfluence",
+    publicTitle: "Creator & Digital Culture Confluence",
+  },
+  "bizfluence-2": {
+    internalId: "bizfluence-2",
+    slug: "bizfluence-2",
+    previousTitle: "Bizfluence 2.0",
+    publicTitle: "Business & Entrepreneurship Forum",
+  },
+  "myntra-glamfest": {
+    internalId: "myntra-glamfest",
+    slug: "myntra-glamfest",
+    previousTitle: "Myntra Glamfest × LPU",
+    publicTitle: "Youth Fashion & Lifestyle Experience",
+  },
+  "coke-studio-bharat": {
+    internalId: "coke-studio-bharat",
+    slug: "coke-studio-bharat",
+    previousTitle: "Coke Studio Bharat × LPU",
+    publicTitle: "Indian Music & Cultural Showcase",
+  },
+};
+
 export const PORTFOLIO_LIST: CaseStudyItem[] = [
   {
     id: "leadership-summit",
     slug: "leadership-summit",
-    title: "Leadership Summit",
+    title: "National Leadership & Policy Conclave",
     category: "Conclave & Leadership",
     heroTagline: "Bridging National Thought-Leaders, Ethics & Innovation",
     overview:
@@ -61,13 +101,12 @@ export const PORTFOLIO_LIST: CaseStudyItem[] = [
   {
     id: "instaconfluence",
     slug: "instaconfluence",
-    title: "InstaConfluence",
+    title: "Creator & Digital Culture Confluence",
     category: "Creator Summit & Creator Economy",
     heroTagline: "Where the Internet's Top Voices Gathered Off-Screen",
     date: "30 April 2024",
-    partner: "Lovely Professional University",
     overview:
-      "A landmark gathering designed around the creators driving modern digital discourse. InstaConfluence created an immersive campus forum where top digital storytellers, video creators, brand executives, and aspiring student makers explored algorithmic evolution and the future of creator entrepreneurship.",
+      "A landmark gathering designed around the creators driving modern digital discourse. This creator confluence established an immersive campus forum where top digital storytellers, video creators, brand executives, and aspiring student makers explored algorithmic evolution and the future of creator entrepreneurship.",
     speakersOrArtists: [
       "Leading Indian Digital Creators",
       "Viral Storytellers & Content Architects",
@@ -96,7 +135,7 @@ export const PORTFOLIO_LIST: CaseStudyItem[] = [
   {
     id: "bizfluence-2",
     slug: "bizfluence-2",
-    title: "Bizfluence 2.0",
+    title: "Business & Entrepreneurship Forum",
     category: "Business & Entrepreneurship",
     heroTagline: "Deconstructing Modern Commerce, Retail & Venture Building",
     overview:
@@ -131,26 +170,25 @@ export const PORTFOLIO_LIST: CaseStudyItem[] = [
   {
     id: "myntra-glamfest",
     slug: "myntra-glamfest",
-    title: "Myntra Glamfest × LPU",
+    title: "Youth Fashion & Lifestyle Experience",
     category: "Fashion & Live Experience",
     heroTagline: "High-Energy Fashion Meets Cinematic Rock Energy",
     date: "13 April 2026",
-    venue: "Baldev Raj Mittal Unipolis · Lovely Professional University",
-    partner: "Myntra & Lovely Professional University",
+    partner: "Myntra",
     speakersOrArtists: ["Farhan Akhtar (Headlining Live Performance)"],
     overview:
-      "A marquee lifestyle and music activation orchestrating youth fashion, brand presence, and a powerhouse live performance by multi-hyphenate artist Farhan Akhtar at one of India's largest campus amphitheaters.",
+      "A marquee lifestyle and music activation orchestrating youth fashion, brand presence with Myntra, and a powerhouse live performance by multi-hyphenate artist Farhan Akhtar at a large-scale outdoor amphitheater.",
     cloutAddaContribution: [
       "Artist outreach and booking negotiations",
       "Talent curation and rider execution",
       "Comprehensive event planning and stage run-of-show",
-      "Stakeholder coordination between corporate brand, university administration, and production crews",
+      "Stakeholder coordination between corporate brand, campus administration, and production crews",
       "Entertainment ecosystem support and backstage artist liaison",
     ],
     keyHighlights: [
-      "Staged at the iconic Baldev Raj Mittal Unipolis",
-      "Electrifying headline performance commanding unprecedented stadium resonance",
-      "Seamless brand visibility integration for Myntra across all physical and digital touchpoints",
+      "Staged as a flagship open-air youth lifestyle and music showcase",
+      "Electrifying headline performance commanding large-scale stadium resonance",
+      "Seamless brand visibility integration for Myntra across physical and digital touchpoints",
     ],
     heroImage:
       "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1600&auto=format&fit=crop",
@@ -164,26 +202,25 @@ export const PORTFOLIO_LIST: CaseStudyItem[] = [
   {
     id: "coke-studio-bharat",
     slug: "coke-studio-bharat",
-    title: "Coke Studio Bharat × LPU",
+    title: "Indian Music & Cultural Showcase",
     category: "Live Music & Brand Experience",
     heroTagline: "30,000+ Voices Singing Under One Electric Stage",
     date: "November 2023",
-    venue: "Baldev Raj Mittal Unipolis · Lovely Professional University",
-    partner: "Coke Studio Bharat & Lovely Professional University",
+    partner: "Coke Studio Bharat",
     audience: "30,000+ Students",
     speakersOrArtists: ["Sunidhi Chauhan", "Rashmeet Kaur"],
     overview:
-      "A monumental stadium-scale music activation celebrating indigenous sounds and pan-Indian musical heritage. In partnership with Coke Studio Bharat, the amphitheater transformed into a massive unison choir of 30,000+ young music lovers.",
+      "A monumental stadium-scale music activation celebrating indigenous sounds and pan-Indian musical heritage. Executed in collaboration with Coke Studio Bharat, the amphitheater transformed into a massive unison choir of 30,000+ young music lovers.",
     cloutAddaContribution: [
       "Artist outreach and talent coordination",
       "Artist management and backstage protocol execution",
-      "Live event operational synchronization with campus security and sound engineering",
+      "Live event operational synchronization with on-ground security and sound engineering",
       "Event planning and crowd flow logistics",
     ],
     keyHighlights: [
       "Official brochure-documented audience of 30,000+ students in attendance",
       "Showstopping performances by vocal powerhouse Sunidhi Chauhan and folk-fusion artist Rashmeet Kaur",
-      "Immersive brand integration celebrating Indian youth culture and sonic storytelling",
+      "Immersive brand integration in partnership with Coke Studio Bharat celebrating Indian youth culture",
     ],
     heroImage:
       "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=1600&auto=format&fit=crop",

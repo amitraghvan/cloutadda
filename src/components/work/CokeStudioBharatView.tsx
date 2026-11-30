@@ -12,7 +12,7 @@ export function CokeStudioBharatView() {
       study={study}
       related={related}
       rosterTitle="Headline Artists"
-      thematicNote="Brochure-documented attendance of 30,000+ students at Baldev Raj Mittal Unipolis."
+      thematicNote="Brochure-documented stadium attendance of 30,000+ youth in collaboration with Coke Studio Bharat."
     />
   );
 }
