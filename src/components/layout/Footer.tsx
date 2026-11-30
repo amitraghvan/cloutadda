@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Instagram, Linkedin, Mail, Phone } from "lucide-react";
 import { CloutAddaLogo } from "./CloutAddaLogo";
 import { COMPANY_INFO } from "@/data/companyData";
 import { SERVICES_LIST } from "@/data/servicesData";
@@ -42,6 +42,46 @@ export function Footer() {
                     <Mail className="h-3.5 w-3.5 text-[#25E6C1]" />
                     <span>{COMPANY_INFO.generalEmail}</span>
                   </a>
+                </div>
+
+                {/* Official Social Media Profiles */}
+                <div className="pt-3 border-t border-white/10 space-y-2.5 max-w-sm">
+                  <div>
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-white/50">
+                      Follow Our Journey
+                    </h3>
+                    <p className="mt-1 text-xs text-white/60">Culture moves fast. Stay connected.</p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+                    <a
+                      href="https://www.instagram.com/cloutaddaofficial/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Visit Clout Adda on Instagram"
+                      className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white transition-all duration-200 hover:border-[#E91E63] hover:bg-[#E91E63]/12 hover:text-[#F8D1E0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E91E63] cursor-pointer"
+                    >
+                      <Instagram
+                        className="h-3.5 w-3.5 text-[#E91E63] transition-transform duration-200 group-hover:scale-110 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                      <span>Instagram</span>
+                    </a>
+
+                    <a
+                      href="https://www.linkedin.com/company/clout-adda/?originalSubdomain=in"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Visit Clout Adda on LinkedIn"
+                      className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white transition-all duration-200 hover:border-[#0A66C2] hover:bg-[#0A66C2]/15 hover:text-[#DDEBFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3898FF] cursor-pointer"
+                    >
+                      <Linkedin
+                        className="h-3.5 w-3.5 text-[#3898FF] transition-transform duration-200 group-hover:scale-110 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                      <span>LinkedIn</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 

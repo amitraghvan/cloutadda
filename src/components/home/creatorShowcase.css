@@ -1,0 +1,41 @@
+/* Scoped container & subtle hover polish for the Creator Network section */
+
+.creator-network-shell {
+  width: calc(100% - 32px);
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .creator-network-shell {
+    width: calc(100% - 56px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .creator-network-shell {
+    width: calc(100% - 80px);
+  }
+}
+
+.creator-showcase-card {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.creator-showcase-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.08);
+  border-color: #d4d4d4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creator-showcase-card,
+  .creator-showcase-card:hover {
+    transform: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+}

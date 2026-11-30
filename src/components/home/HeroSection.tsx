@@ -10,7 +10,7 @@ export function HeroSection() {
   return (
     <section
       className="bg-[#F4F4F4] pt-4 pb-8 sm:pt-5 sm:pb-12"
-      aria-label="Clout Adda — Your Brand In The Group Chat"
+      aria-label="Clout Adda — Make Your Brand Part Of Culture"
     >
       <div className="hero-shell">
         <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-[#050505] text-white px-6 py-8 sm:px-11 sm:py-10 lg:px-14 lg:py-11 lg:min-h-[630px] flex flex-col justify-between shadow-[0_24px_64px_rgba(0,0,0,0.16)]">

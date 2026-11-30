@@ -3,7 +3,7 @@ const PORT = process.env.PORT || 3000;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 const ROUTES_TO_TEST = [
-  { path: "/", expectedText: "GROUP CHAT." },
+  { path: "/", expectedText: "PART OF CULTURE." },
   { path: "/about", expectedText: "Five-Discipline Framework" },
   { path: "/services", expectedText: "Good Ideas Deserve Great" },
   { path: "/services/social-media-marketing", expectedText: "Social Media Marketing" },

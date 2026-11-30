@@ -9,37 +9,26 @@ export function HeroHeadline() {
 
   return (
     <div className="space-y-6">
-      {/* Single Editorial Brand Intro */}
+      {/* Single Editorial Brand Eyebrow */}
       <motion.p
         initial={prefersReduced ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.08, ease: MOTION_EASE }}
+        transition={{ duration: 0.55, delay: 0.08, ease: MOTION_EASE }}
         className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-white/55"
       >
-        CLOUT ADDA® / CREATIVE CULTURE
+        CLOUT ADDA® / CREATIVE AGENCY
       </motion.p>
 
-      {/* Oversized Editorial Headline */}
+      {/* Bold 2-Line Editorial Headline */}
       <h1 className="hero-v2-display text-white">
-        <span className="block overflow-hidden pb-0.5">
+        <span className="block overflow-hidden pb-1">
           <motion.span
             initial={prefersReduced ? false : { opacity: 0, y: "105%" }}
             animate={{ opacity: 1, y: "0%" }}
-            transition={{ duration: 0.72, delay: 0.16, ease: MOTION_EASE }}
-            className="block"
+            transition={{ duration: 0.68, delay: 0.16, ease: MOTION_EASE }}
+            className="block sm:whitespace-nowrap"
           >
-            YOUR BRAND.
-          </motion.span>
-        </span>
-
-        <span className="block overflow-hidden pb-0.5">
-          <motion.span
-            initial={prefersReduced ? false : { opacity: 0, y: "105%" }}
-            animate={{ opacity: 1, y: "0%" }}
-            transition={{ duration: 0.76, delay: 0.28, ease: MOTION_EASE }}
-            className="block"
-          >
-            IN THE
+            MAKE YOUR BRAND
           </motion.span>
         </span>
 
@@ -47,22 +36,22 @@ export function HeroHeadline() {
           <motion.span
             initial={prefersReduced ? false : { opacity: 0, y: "105%" }}
             animate={{ opacity: 1, y: "0%" }}
-            transition={{ duration: 0.82, delay: 0.4, ease: MOTION_EASE }}
-            className="block text-[#F21B64] whitespace-nowrap"
+            transition={{ duration: 0.74, delay: 0.28, ease: MOTION_EASE }}
+            className="block text-[#F21B64] sm:whitespace-nowrap"
           >
-            GROUP CHAT.
+            PART OF CULTURE.
           </motion.span>
         </span>
       </h1>
 
-      {/* Single Concise Supporting Sentence */}
+      {/* Single Concise Supporting Description */}
       <motion.p
         initial={prefersReduced ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.36, ease: MOTION_EASE }}
-        className="text-base sm:text-lg text-white/70 max-w-[460px] leading-relaxed font-normal"
+        className="text-base sm:text-lg text-white/70 max-w-[490px] leading-relaxed font-normal"
       >
-        We make brands impossible to ignore through culture, creators and conversations.
+        We build brand relevance through creators, culture and experiences that people remember.
       </motion.p>
     </div>
   );

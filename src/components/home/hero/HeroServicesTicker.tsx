@@ -12,12 +12,10 @@ interface TickerService {
 }
 
 const SERVICES_TICKER: TickerService[] = [
-  { label: "SOCIAL MEDIA", href: "/services/social-media-marketing" },
-  { label: "PR & MEME MARKETING", href: "/services/pr-meme-marketing", accent: true },
-  { label: "INFLUENCER MARKETING", href: "/services/influencer-marketing" },
-  { label: "LIVE EVENTS", href: "/services/social-events-marketing" },
-  { label: "PODCASTING", href: "/services/podcasting" },
-  { label: "BRAND EXPERIENCES", href: "/services", accent: true },
+  { label: "CREATOR MARKETING", href: "/services/influencer-marketing" },
+  { label: "CULTURE", href: "/services/pr-meme-marketing", accent: true },
+  { label: "LIVE EXPERIENCES", href: "/services/social-events-marketing" },
+  { label: "BRAND STRATEGY", href: "/services/social-media-marketing" },
 ];
 
 function TickerTrack({ duplicate = false }: { duplicate?: boolean }) {
@@ -26,28 +24,36 @@ function TickerTrack({ duplicate = false }: { duplicate?: boolean }) {
       className={`flex shrink-0 items-center ${duplicate ? "hero-v2-ticker-dup" : ""}`}
       aria-hidden={duplicate || undefined}
     >
-      {SERVICES_TICKER.map((item) => (
+      {[0, 1].map((passIdx) => (
         <div
-          key={`${item.label}-${duplicate ? "dup" : "main"}`}
-          className="flex items-center"
+          key={passIdx}
+          className={`flex items-center ${passIdx > 0 ? "hero-v2-ticker-dup" : ""}`}
+          aria-hidden={passIdx > 0 || undefined}
         >
-          <Link
-            href={item.href}
-            tabIndex={duplicate ? -1 : undefined}
-            className={`font-display text-xs sm:text-sm font-bold tracking-[0.12em] whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F21B64] rounded-sm ${
-              item.accent
-                ? "text-[#F21B64] hover:text-white"
-                : "text-white/75 hover:text-[#F21B64]"
-            }`}
-          >
-            {item.label}
-          </Link>
-          <span
-            className="mx-5 sm:mx-7 text-white/25 text-xs select-none"
-            aria-hidden="true"
-          >
-            /
-          </span>
+          {SERVICES_TICKER.map((item) => (
+            <div
+              key={`${item.label}-${duplicate ? "dup" : "main"}-${passIdx}`}
+              className="flex items-center"
+            >
+              <Link
+                href={item.href}
+                tabIndex={duplicate || passIdx > 0 ? -1 : undefined}
+                className={`font-display text-xs sm:text-sm font-bold tracking-[0.14em] whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F21B64] rounded-sm ${
+                  item.accent
+                    ? "text-[#F21B64] hover:text-white"
+                    : "text-white/75 hover:text-[#F21B64]"
+                }`}
+              >
+                {item.label}
+              </Link>
+              <span
+                className="mx-6 sm:mx-8 text-white/25 text-xs select-none"
+                aria-hidden="true"
+              >
+                /
+              </span>
+            </div>
+          ))}
         </div>
       ))}
     </div>
@@ -61,8 +67,8 @@ export function HeroServicesTicker() {
     <motion.div
       initial={prefersReduced ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.5, delay: 0.45, ease: MOTION_EASE }}
-      className="relative z-10 mt-6 sm:mt-8 pt-5 border-t border-white/10"
+      transition={{ duration: 0.5, delay: 0.42, ease: MOTION_EASE }}
+      className="relative z-10 mt-8 sm:mt-10 pt-5 border-t border-white/10"
     >
       <div className="relative">
         <div
@@ -75,7 +81,7 @@ export function HeroServicesTicker() {
         />
 
         <nav
-          aria-label="Clout Adda Services"
+          aria-label="Clout Adda Capabilities"
           className="hero-v2-ticker-viewport py-0.5"
         >
           <div className="hero-v2-ticker-track">
