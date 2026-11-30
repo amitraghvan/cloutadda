@@ -5,21 +5,16 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { SERVICES_LIST } from "@/data/servicesData";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { StaggerGroup, StaggerItem } from "@/components/motion/MotionPrimitives";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildCanonicalUrl, buildPageMetadata } from "@/lib/seo-config";
+import { ORGANIZATION_ID, buildBreadcrumbSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Our Services | Creative, Creator & Culture Practices",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Creative Agency Services | Social Media, PR & Creators",
   description:
-    "Explore Clout Adda's specialized practices: Social Media Marketing, PR & Meme Marketing, Influencer Marketing, Social Events Marketing, and Branded Podcasting.",
-  alternates: {
-    canonical: "https://cloutadda.com/services",
-  },
-  openGraph: {
-    title: "Services — CLOUT ADDA®",
-    description: "Explore Clout Adda's specialized agency practices for culture-driven brands.",
-    url: "https://cloutadda.com/services",
-    type: "website",
-  },
-};
+    "Explore Clout Adda's five specialized practices: Social Media Marketing, PR & Meme Marketing, Influencer Marketing, Social Events Marketing, and Branded Podcasting.",
+  path: "/services",
+});
 
 const SERVICE_CARD_STYLES: Record<
   string,
@@ -84,8 +79,31 @@ const SERVICE_CARD_STYLES: Record<
 };
 
 export default function ServicesPage() {
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ];
+
+  const servicesCollectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Clout Adda Creative Agency Services",
+    url: buildCanonicalUrl("/services"),
+    publisher: { "@id": ORGANIZATION_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: SERVICES_LIST.map((srv, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: srv.title,
+        url: buildCanonicalUrl(`/services/${srv.slug}`),
+      })),
+    },
+  };
+
   return (
     <>
+      <JsonLd data={[buildBreadcrumbSchema(breadcrumbs), servicesCollectionSchema]} />
       <PageHeader
         badge="Services"
         title="Good Ideas Deserve Great"
@@ -93,6 +111,7 @@ export default function ServicesPage() {
         description="Whether you want to build social presence, collaborate with vetted creators, spark internet conversations, or host unforgettable live experiences—here is how we work."
         backHref="/"
         backLabel="Back to Home"
+        breadcrumbs={breadcrumbs}
         highlights={[
           "Social Media, PR & Meme Marketing",
           "500+ Verified Category Creators",

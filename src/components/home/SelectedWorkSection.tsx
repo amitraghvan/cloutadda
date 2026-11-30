@@ -114,9 +114,10 @@ export function SelectedWorkSection() {
                         <div className="relative h-full w-full min-h-[240px] sm:min-h-[310px] rounded-[20px] sm:rounded-[24px] overflow-hidden bg-[#050505]">
                           <img
                             src={project.heroImage}
-                            alt={project.title}
+                            alt={`${project.title} — ${project.category}: ${project.heroTagline}`}
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                             loading="lazy"
+                            decoding="async"
                           />
                           <span className="absolute top-4 left-4 rounded-full bg-white/95 px-3.5 py-1 text-xs font-bold text-[#050505] shadow-sm">
                             {project.category}

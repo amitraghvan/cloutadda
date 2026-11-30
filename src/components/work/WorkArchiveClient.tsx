@@ -33,6 +33,10 @@ export function WorkArchiveClient() {
         description="Explore our documented summits, creator gatherings, brand activations, and stadium-scale live music experiences."
         backHref="/"
         backLabel="Back to Home"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Work", path: "/work" },
+        ]}
         highlights={[
           "5 Documented Flagship Case Studies",
           "Campus Summits, Brand Pop-Ups & Concerts",
@@ -108,7 +112,9 @@ export function WorkArchiveClient() {
                         <Reveal variant="clip-up" className="h-full w-full">
                           <img
                             src={project.heroImage}
-                            alt={project.title}
+                            alt={`${project.title} — ${project.category}: ${project.heroTagline}`}
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                           />
                         </Reveal>

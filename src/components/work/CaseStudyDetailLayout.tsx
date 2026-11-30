@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { ArrowLeft, ArrowUpRight, Calendar, CheckCircle2, MapPin, Users } from "lucide-react";
 import { LightboxModal } from "@/components/shared/LightboxModal";
 import { PORTFOLIO_LIST } from "@/data/portfolioData";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { Reveal } from "@/components/motion/MotionPrimitives";
+import { BreadcrumbNav } from "@/components/seo/BreadcrumbNav";
 
 type CaseStudy = (typeof PORTFOLIO_LIST)[number];
 
@@ -34,17 +36,29 @@ export function CaseStudyDetailLayout({
           <Reveal variant="fade-up">
             <div className="rounded-[28px] sm:rounded-[34px] bg-white border border-[#E3E3E3] p-7 sm:p-12 lg:p-14 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <Link
-                  href="/work"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#E3E3E3] bg-[#F4F4F4] px-4 py-1.5 text-xs font-semibold text-[#050505] hover:border-[#050505] transition-colors group"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5 text-[#E91E63] transition-transform group-hover:-translate-x-0.5" />
-                  <span>Back to Work</span>
-                </Link>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/work"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#E3E3E3] bg-[#F4F4F4] px-4 py-1.5 text-xs font-semibold text-[#050505] hover:border-[#050505] transition-colors group"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5 text-[#E91E63] transition-transform group-hover:-translate-x-0.5" />
+                    <span>Back to Work</span>
+                  </Link>
+                  <BreadcrumbNav
+                    items={[
+                      { name: "Home", path: "/" },
+                      { name: "Work", path: "/work" },
+                      { name: study.title, path: `/work/${study.slug}` },
+                    ]}
+                  />
+                </div>
 
-                <span className="inline-flex items-center rounded-full bg-[#F8D1E0] px-4 py-1.5 text-xs font-bold text-[#050505]">
+                <Link
+                  href="/services/social-events-marketing"
+                  className="inline-flex items-center rounded-full bg-[#F8D1E0] px-4 py-1.5 text-xs font-bold text-[#050505] hover:bg-[#E91E63] hover:text-white transition-colors"
+                >
                   {study.category}
-                </span>
+                </Link>
               </div>
 
               <div className="max-w-4xl space-y-4">
@@ -86,10 +100,13 @@ export function CaseStudyDetailLayout({
         <div className="page-shell">
           <Reveal variant="clip-up">
             <div className="relative aspect-[21/9] min-h-[240px] max-h-[560px] w-full overflow-hidden rounded-[28px] sm:rounded-[34px] border border-[#E3E3E3] bg-[#050505]">
-              <img
+              <Image
                 src={study.heroImage}
-                alt={study.title}
-                className="h-full w-full object-cover object-center"
+                alt={`${study.title} — ${study.heroTagline}`}
+                fill
+                priority
+                sizes="(max-width: 1280px) 100vw, 1160px"
+                className="object-cover object-center"
               />
             </div>
           </Reveal>

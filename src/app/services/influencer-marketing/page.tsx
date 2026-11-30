@@ -3,24 +3,23 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CreatorFitSelector } from "@/components/services/CreatorFitSelector";
 import { AnimatedCounter } from "@/components/animation/AnimatedCounter";
 import { FaqAccordion, type FaqItem } from "@/components/services/FaqAccordion";
+import { ServiceCrossLinks } from "@/components/services/ServiceCrossLinks";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { StaggerGroup, StaggerItem, Reveal } from "@/components/motion/MotionPrimitives";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo-config";
+import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Influencer Marketing | Verified Voices & Cultural Fit",
-  description:
-    "500+ verified influencers and a 5,000+ creator pool. Connect with creators whose audience, content and tone match your brand objectives.",
-  alternates: {
-    canonical: "https://cloutadda.com/services/influencer-marketing",
-  },
-  openGraph: {
-    title: "Influencer Marketing — CLOUT ADDA®",
-    description:
-      "The right creator can change the whole conversation. Discover vetted creator collaborations.",
-    url: "https://cloutadda.com/services/influencer-marketing",
-    type: "website",
-  },
-};
+const SERVICE_PATH = "/services/influencer-marketing";
+const SERVICE_DESCRIPTION =
+  "Explore creator discovery, audience alignment and end-to-end influencer campaign coordination across Clout Adda's 500+ verified creators and 5,000+ outreach pool.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Influencer Marketing Agency",
+  description: SERVICE_DESCRIPTION,
+  path: SERVICE_PATH,
+  ogTitle: "Influencer Marketing Agency | CLOUT ADDA®",
+});
 
 const DELIVERABLES = [
   { num: "01", title: "Creator Discovery", desc: "Mapping relevant voices from our 500+ verified roster and 5,000+ network." },
@@ -65,8 +64,24 @@ const INFLUENCER_FAQS: FaqItem[] = [
 ];
 
 export default function InfluencerMarketingPage() {
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: "Influencer Marketing", path: SERVICE_PATH },
+  ];
+
+  const serviceSchema = buildServiceSchema({
+    name: "Influencer Marketing",
+    description: SERVICE_DESCRIPTION,
+    path: SERVICE_PATH,
+    category: "Influencer Marketing Agency",
+  });
+
+  const faqSchema = buildFaqSchema(INFLUENCER_FAQS);
+
   return (
     <>
+      <JsonLd data={[buildBreadcrumbSchema(breadcrumbs), serviceSchema, faqSchema]} />
       <PageHeader
         badge="Influencer Marketing"
         number="03"
@@ -75,6 +90,7 @@ export default function InfluencerMarketingPage() {
         description="Finding an influencer is easy. Finding someone whose audience, tone, and credibility genuinely fit your brand takes deliberate curation."
         backHref="/services"
         backLabel="All Services"
+        breadcrumbs={breadcrumbs}
         accentColor="yellow"
         ctaHref="/contact?service=Influencer%20Marketing"
         ctaLabel="Request Creator Shortlist"
@@ -204,6 +220,10 @@ export default function InfluencerMarketingPage() {
         </div>
       </section>
 
+      <ServiceCrossLinks
+        currentSlug="influencer-marketing"
+        featuredCaseStudySlugs={["instaconfluence", "myntra-glamfest"]}
+      />
       <HomeCtaSection />
     </>
   );

@@ -10,26 +10,33 @@ import { CreatorShowcaseSection } from "@/components/home/CreatorShowcaseSection
 import { CloutCheckSection } from "@/components/home/CloutCheckSection";
 import { HomeFaqSection } from "@/components/home/HomeFaqSection";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { MEME_MARKETING_FAQS } from "@/data/servicesData";
+import { SEO_DEFAULTS, buildPageMetadata } from "@/lib/seo-config";
+import { buildFaqSchema } from "@/lib/structured-data";
+
+const homeMetadataBase = buildPageMetadata({
+  title: SEO_DEFAULTS.defaultTitle,
+  description:
+    "Discover Clout Adda, a creative agency connecting brands with culture through strategic social media, PR, meme marketing, creator partnerships and live experiences.",
+  path: "/",
+  ogTitle: SEO_DEFAULTS.defaultTitle,
+});
 
 export const metadata: Metadata = {
-  title: "CLOUT ADDA® — Creative & Culture Agency",
-  description:
-    "We connect brands with culture, creators and conversations through strategic campaigns and unforgettable experiences.",
-  alternates: {
-    canonical: "https://cloutadda.com",
-  },
-  openGraph: {
-    title: "CLOUT ADDA® — Make Your Brand Impossible to Ignore.",
-    description:
-      "We connect brands with culture, creators and conversations through strategic campaigns and unforgettable experiences.",
-    url: "https://cloutadda.com",
-    type: "website",
+  ...homeMetadataBase,
+  title: {
+    absolute: SEO_DEFAULTS.defaultTitle,
   },
 };
 
 export default function HomePage() {
+  const faqSchema = buildFaqSchema(MEME_MARKETING_FAQS.slice(0, 5));
+
   return (
     <>
+      <JsonLd data={faqSchema} />
+
       {/* 01: Hero */}
       <HeroSection />
 
@@ -39,28 +46,28 @@ export default function HomePage() {
       {/* 03: Interactive Who We Are & Five Pillars */}
       <WhoWeAreSection />
 
-      {/* 05: Pastel Services Bento Grid */}
+      {/* 04: Pastel Services Bento Grid */}
       <ServicesOverviewSection />
 
-      {/* 06: Connected Black Process Section */}
+      {/* 05: Connected Black Process Section */}
       <HowWeWorkSection />
 
-      {/* 07: Why Clout Adda (2x2 Pastel Grid) */}
+      {/* 06: Why Clout Adda (2x2 Pastel Grid) */}
       <WhyCloutAddaSection />
 
-      {/* 08: Selected Work with Working Filters */}
+      {/* 07: Selected Work with Working Filters */}
       <SelectedWorkSection />
 
-      {/* 09: Creator Network */}
+      {/* 08: Creator Network */}
       <CreatorShowcaseSection />
 
-      {/* 10: Interactive Brand Diagnostic */}
+      {/* 09: Interactive Brand Diagnostic */}
       <CloutCheckSection />
 
-      {/* 11: FAQ */}
+      {/* 10: FAQ */}
       <HomeFaqSection />
 
-      {/* 12: Custom Engagement & Final CTA */}
+      {/* 11: Custom Engagement & Final CTA */}
       <HomeCtaSection />
     </>
   );

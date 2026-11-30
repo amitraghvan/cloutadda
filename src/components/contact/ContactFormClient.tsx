@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import { Mail, Phone, Send, CheckCircle2 } from "lucide-react";
 import { COMPANY_INFO } from "@/data/companyData";
 import { Reveal } from "@/components/motion/MotionPrimitives";
+import { BreadcrumbNav } from "@/components/seo/BreadcrumbNav";
 
 interface FormErrors {
   name?: string;
@@ -100,7 +101,13 @@ export function ContactFormClient() {
 
   return (
     <section className="py-10 sm:py-16 bg-[#F4F4F4]">
-      <div className="page-shell">
+      <div className="page-shell space-y-6">
+        <BreadcrumbNav
+          items={[
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]}
+        />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column */}
           <Reveal variant="fade-up" className="lg:col-span-5 space-y-6">

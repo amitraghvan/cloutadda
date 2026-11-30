@@ -2,6 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AppClientShell } from "@/components/layout/AppClientShell";
 import { COMPANY_INFO } from "@/data/companyData";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildRootSiteGraph } from "@/lib/structured-data";
+import {
+  IS_PREVIEW_DEPLOYMENT,
+  SEO_DEFAULTS,
+  SITE_URL,
+  buildAbsoluteUrl,
+} from "@/lib/seo-config";
 
 export const viewport: Viewport = {
   themeColor: "#F4F4F4",
@@ -11,64 +19,73 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cloutadda.com"),
+  metadataBase: new URL(SITE_URL),
+  applicationName: SEO_DEFAULTS.brandName,
   title: {
-    default: "CLOUT ADDA® — Creative & Culture Agency",
-    template: "%s | CLOUT ADDA®",
+    default: SEO_DEFAULTS.defaultTitle,
+    template: SEO_DEFAULTS.titleTemplate,
   },
-  description:
-    "Clout Adda is a culture-driven creative agency connecting brands with modern audiences through social media marketing, PR & meme marketing, creator partnerships, live events, and podcasting.",
-  keywords: [
-    "CLOUT ADDA",
-    "Creative Agency",
-    "Brand Influence Agency",
-    "Meme Marketing",
-    "Influencer Marketing",
-    "Social Media Marketing",
-    "Live Experiences",
-    "Podcasting Agency",
-    "Culture Marketing",
-    "Creator Partnerships",
-  ],
-  authors: [{ name: "CLOUT ADDA" }],
-  creator: "CLOUT ADDA",
-  publisher: "CLOUT ADDA",
+  description: SEO_DEFAULTS.defaultDescription,
+  authors: [{ name: COMPANY_INFO.name, url: SITE_URL }],
+  creator: COMPANY_INFO.name,
+  publisher: COMPANY_INFO.name,
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "https://cloutadda.com",
-    title: "CLOUT ADDA® — Make Your Brand Impossible to Ignore.",
-    description:
-      "We connect brands with culture, creators and conversations through strategic campaigns and unforgettable experiences.",
-    siteName: "CLOUT ADDA®",
+    locale: SEO_DEFAULTS.locale,
+    url: SITE_URL,
+    title: SEO_DEFAULTS.defaultTitle,
+    description: SEO_DEFAULTS.defaultDescription,
+    siteName: SEO_DEFAULTS.siteName,
+    images: [
+      {
+        url: buildAbsoluteUrl(SEO_DEFAULTS.defaultOgImage),
+        width: SEO_DEFAULTS.ogImageWidth,
+        height: SEO_DEFAULTS.ogImageHeight,
+        alt: "Clout Adda — Creative Agency for Brands, Creators & Culture",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CLOUT ADDA® — Make Your Brand Impossible to Ignore.",
-    description:
-      "We connect brands with culture, creators and conversations through strategic campaigns and unforgettable experiences.",
+    title: SEO_DEFAULTS.defaultTitle,
+    description: SEO_DEFAULTS.defaultDescription,
+    images: [buildAbsoluteUrl(SEO_DEFAULTS.defaultOgImage)],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: !IS_PREVIEW_DEPLOYMENT,
+    follow: !IS_PREVIEW_DEPLOYMENT,
     googleBot: {
-      index: true,
-      follow: true,
+      index: !IS_PREVIEW_DEPLOYMENT,
+      follow: !IS_PREVIEW_DEPLOYMENT,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
   },
   icons: {
-    icon: "/icon.svg",
-    apple: "/apple-icon.svg",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [
+      { url: "/apple-icon.svg", type: "image/svg+xml" },
+    ],
   },
   manifest: "/manifest.json",
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -76,26 +93,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: COMPANY_INFO.name,
-    legalName: COMPANY_INFO.name,
-    alternateName: "Clout Adda Media",
-    url: "https://cloutadda.com",
-    logo: "https://cloutadda.com/icon.svg",
-    slogan: COMPANY_INFO.tagline,
-    description:
-      "Clout Adda is a culture-driven creative agency connecting brands with modern audiences through social media marketing, PR & meme marketing, creator partnerships, live events, and podcasting.",
-    email: COMPANY_INFO.generalEmail,
-    contactPoint: COMPANY_INFO.contacts.map((contact) => ({
-      "@type": "ContactPoint",
-      contactType: contact.role,
-      name: contact.name,
-      email: contact.email,
-      telephone: contact.phone,
-    })),
-  };
+  const rootGraph = buildRootSiteGraph();
 
   return (
     <html lang="en">
@@ -106,10 +104,7 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={rootGraph} />
       </head>
       <body className="bg-[#F4F4F4] text-[#050505] font-sans antialiased selection:bg-[#E91E63] selection:text-white">
         <AppClientShell>{children}</AppClientShell>

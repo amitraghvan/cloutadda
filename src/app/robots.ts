@@ -1,14 +1,15 @@
 import type { MetadataRoute } from "next";
+import { buildCanonicalUrl } from "@/lib/seo-config";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://cloutadda.com";
-
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/api/"],
-    },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/"],
+      },
+    ],
+    sitemap: buildCanonicalUrl("/sitemap.xml"),
   };
 }

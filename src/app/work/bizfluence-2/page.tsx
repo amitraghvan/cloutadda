@@ -1,21 +1,42 @@
 import type { Metadata } from "next";
 import { BizfluenceView } from "@/components/work/BizfluenceView";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { PORTFOLIO_LIST } from "@/data/portfolioData";
+import { buildPageMetadata } from "@/lib/seo-config";
+import { buildBreadcrumbSchema, buildCaseStudySchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Bizfluence 2.0 Case Study | CLOUT ADDA®",
-  description:
-    "Case study: Bizfluence 2.0 featuring Shantanu Deshpande, L. V. Navaneeth, Vivek Law, Sohrab Sitaram, and Navan Jaiswal.",
-  alternates: {
-    canonical: "https://cloutadda.com/work/bizfluence-2",
-  },
-  openGraph: {
-    title: "Bizfluence 2.0 — CLOUT ADDA® Case Study",
-    description: "Deconstructing modern commerce, retail and venture building with industry leaders.",
-    url: "https://cloutadda.com/work/bizfluence-2",
-    type: "website",
-  },
-};
+const study = PORTFOLIO_LIST.find((p) => p.slug === "bizfluence-2")!;
+const CASE_PATH = "/work/bizfluence-2";
+const CASE_DESCRIPTION =
+  "Documented execution of Bizfluence 2.0 featuring founders and business leaders including Shantanu Deshpande, L. V. Navaneeth, Vivek Law and Sohrab Sitaram.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Bizfluence 2.0 Case Study",
+  description: CASE_DESCRIPTION,
+  path: CASE_PATH,
+  ogImage: study.heroImage,
+  ogType: "article",
+});
 
 export default function BizfluencePage() {
-  return <BizfluenceView />;
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Work", path: "/work" },
+    { name: study.title, path: CASE_PATH },
+  ];
+
+  const schema = buildCaseStudySchema({
+    title: study.title,
+    description: CASE_DESCRIPTION,
+    path: CASE_PATH,
+    image: study.heroImage,
+    category: study.category,
+  });
+
+  return (
+    <>
+      <JsonLd data={[buildBreadcrumbSchema(breadcrumbs), schema]} />
+      <BizfluenceView />
+    </>
+  );
 }

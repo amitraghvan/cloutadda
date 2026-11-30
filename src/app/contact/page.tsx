@@ -1,22 +1,34 @@
 import type { Metadata } from "next";
 import { ContactFormClient } from "@/components/contact/ContactFormClient";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildCanonicalUrl, buildPageMetadata } from "@/lib/seo-config";
+import { ORGANIZATION_ID, buildBreadcrumbSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Let's Elevate Your Brand",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Clout Adda | Discuss Your Brand Campaign",
   description:
-    "Connect directly with Clout Adda's leadership team (Rudransh Mishra, Yash Patel). Plan an upcoming campaign, creator activation, meme project, or branded experience.",
-  alternates: {
-    canonical: "https://cloutadda.com/contact",
-  },
-  openGraph: {
-    title: "Contact CLOUT ADDA®",
-    description:
-      "Let's make something happen. Direct contact with our creative and business leadership.",
-    url: "https://cloutadda.com/contact",
-    type: "website",
-  },
-};
+    "Start a conversation with Clout Adda leadership about social media marketing, PR & meme marketing, influencer campaigns, podcasts and live brand experiences.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
-  return <ContactFormClient />;
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ];
+
+  const contactSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Contact Clout Adda",
+    url: buildCanonicalUrl("/contact"),
+    mainEntity: { "@id": ORGANIZATION_ID },
+  };
+
+  return (
+    <>
+      <JsonLd data={[buildBreadcrumbSchema(breadcrumbs), contactSchema]} />
+      <ContactFormClient />
+    </>
+  );
 }

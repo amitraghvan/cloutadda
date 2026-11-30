@@ -2,24 +2,23 @@ import type { Metadata } from "next";
 import { Instagram, Youtube, Linkedin } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ContentFormatSelector } from "@/components/services/ContentFormatSelector";
+import { ServiceCrossLinks } from "@/components/services/ServiceCrossLinks";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { StaggerGroup, StaggerItem, Reveal } from "@/components/motion/MotionPrimitives";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo-config";
+import { buildBreadcrumbSchema, buildServiceSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Social Media Marketing | Strategic Presence & Growth",
-  description:
-    "Strategy, content creation and growth across Instagram, YouTube and LinkedIn. We help your brand build a social presence with a clear voice.",
-  alternates: {
-    canonical: "https://cloutadda.com/services/social-media-marketing",
-  },
-  openGraph: {
-    title: "Social Media Marketing — CLOUT ADDA®",
-    description:
-      "Your brand deserves more than another post. Elevate your feeds with platform-native storytelling.",
-    url: "https://cloutadda.com/services/social-media-marketing",
-    type: "website",
-  },
-};
+const SERVICE_PATH = "/services/social-media-marketing";
+const SERVICE_DESCRIPTION =
+  "Explore Clout Adda's social media marketing approach across Instagram, YouTube and LinkedIn—strategy, short-form Reels, carousels and platform-native storytelling.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Social Media Marketing Agency",
+  description: SERVICE_DESCRIPTION,
+  path: SERVICE_PATH,
+  ogTitle: "Social Media Marketing Agency | CLOUT ADDA®",
+});
 
 const DELIVERABLES = [
   { title: "Content Strategy", desc: "Defining voice, content pillars, and narrative direction." },
@@ -84,16 +83,31 @@ const PLATFORMS = [
 ];
 
 export default function SocialMediaMarketingPage() {
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: "Social Media Marketing", path: SERVICE_PATH },
+  ];
+
+  const serviceSchema = buildServiceSchema({
+    name: "Social Media Marketing",
+    description: SERVICE_DESCRIPTION,
+    path: SERVICE_PATH,
+    category: "Social Media Marketing Agency",
+  });
+
   return (
     <>
+      <JsonLd data={[buildBreadcrumbSchema(breadcrumbs), serviceSchema]} />
       <PageHeader
         badge="Social Media Marketing"
         number="01"
         title="Your Brand Deserves More Than Another"
         accentWord="Post."
-        description="We bring strategy, creative content and consistent storytelling together so audiences actually stop, engage and remember your brand."
+        description="We bring strategy, creative content and consistent storytelling together across Instagram, YouTube and LinkedIn so audiences actually stop, engage and remember your brand."
         backHref="/services"
         backLabel="All Services"
+        breadcrumbs={breadcrumbs}
         accentColor="pink"
         ctaHref="/contact?service=Social%20Media%20Marketing"
         ctaLabel="Let's Build Your Social Presence"
@@ -239,6 +253,10 @@ export default function SocialMediaMarketingPage() {
         </div>
       </section>
 
+      <ServiceCrossLinks
+        currentSlug="social-media-marketing"
+        featuredCaseStudySlugs={["instaconfluence", "bizfluence-2"]}
+      />
       <HomeCtaSection />
     </>
   );

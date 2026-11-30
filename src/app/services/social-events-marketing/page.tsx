@@ -1,28 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EventTypeSelector } from "@/components/services/EventTypeSelector";
 import { EventTimelineInteractive } from "@/components/services/EventTimelineInteractive";
+import { ServiceCrossLinks } from "@/components/services/ServiceCrossLinks";
 import { PORTFOLIO_LIST } from "@/data/portfolioData";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { StaggerGroup, StaggerItem } from "@/components/motion/MotionPrimitives";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo-config";
+import { buildBreadcrumbSchema, buildServiceSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Social Events Marketing | Live Experiences & Culture",
-  description:
-    "From college fests and campus activations to brand summits and live music festivals. We turn live gatherings into memorable brand moments.",
-  alternates: {
-    canonical: "https://cloutadda.com/services/social-events-marketing",
-  },
-  openGraph: {
-    title: "Social Events Marketing — CLOUT ADDA®",
-    description:
-      "Create a moment people remember. Explore event activations and campus experiences with Clout Adda.",
-    url: "https://cloutadda.com/services/social-events-marketing",
-    type: "website",
-  },
-};
+const SERVICE_PATH = "/services/social-events-marketing";
+const SERVICE_DESCRIPTION =
+  "Discover Clout Adda's approach to brand activations, campus conclaves, creator gatherings and stadium-scale live brand experiences.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Social Events Marketing & Brand Experiences",
+  description: SERVICE_DESCRIPTION,
+  path: SERVICE_PATH,
+  ogTitle: "Social Events Marketing & Brand Experiences | CLOUT ADDA®",
+});
 
 const CAPABILITIES = [
   { title: "Brand Activations & Pop-ups", desc: "Interactive experiential booths and tactile consumer touchpoints." },
@@ -37,9 +37,22 @@ const CAPABILITIES = [
 
 export default function SocialEventsMarketingPage() {
   const documentedEvents = PORTFOLIO_LIST.slice(0, 4);
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: "Social Events Marketing", path: SERVICE_PATH },
+  ];
+
+  const serviceSchema = buildServiceSchema({
+    name: "Social Events Marketing & Brand Experiences",
+    description: SERVICE_DESCRIPTION,
+    path: SERVICE_PATH,
+    category: "Event Marketing and Brand Activation Agency",
+  });
 
   return (
     <>
+      <JsonLd data={[buildBreadcrumbSchema(breadcrumbs), serviceSchema]} />
       <PageHeader
         badge="Social Events & Activations"
         number="04"
@@ -48,6 +61,7 @@ export default function SocialEventsMarketingPage() {
         description="From 30,000+ student stadium concerts to campus conclaves and brand activations, we connect live experiences with digital engagement."
         backHref="/services"
         backLabel="All Services"
+        breadcrumbs={breadcrumbs}
         accentColor="pink"
         ctaHref="/contact?service=Social%20Events%20Marketing"
         ctaLabel="Let's Create Your Next Brand Experience"
@@ -125,12 +139,13 @@ export default function SocialEventsMarketingPage() {
                 href={`/work/${ev.slug}`}
                 className="group studio-card rounded-[24px] bg-white border border-[#E3E3E3] overflow-hidden flex flex-col"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-[#050505]">
-                  <img
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#050505]">
+                  <Image
                     src={ev.heroImage}
-                    alt={ev.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
+                    alt={`${ev.title} — ${ev.category} live event executed by Clout Adda`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between gap-3">
@@ -151,6 +166,10 @@ export default function SocialEventsMarketingPage() {
         </div>
       </section>
 
+      <ServiceCrossLinks
+        currentSlug="social-events-marketing"
+        featuredCaseStudySlugs={["coke-studio-bharat", "myntra-glamfest", "leadership-summit"]}
+      />
       <HomeCtaSection />
     </>
   );

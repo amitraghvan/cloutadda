@@ -4,25 +4,28 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { MemeWallSection } from "@/components/home/MemeWallSection";
 import { MemeLabInteractive } from "@/components/services/MemeLabInteractive";
 import { FaqAccordion } from "@/components/services/FaqAccordion";
-import { MEME_MARKETING_CHECKS, MEME_MARKETING_BENEFITS } from "@/data/servicesData";
+import { ServiceCrossLinks } from "@/components/services/ServiceCrossLinks";
+import {
+  MEME_MARKETING_CHECKS,
+  MEME_MARKETING_BENEFITS,
+  MEME_MARKETING_FAQS,
+} from "@/data/servicesData";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { StaggerGroup, StaggerItem } from "@/components/motion/MotionPrimitives";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo-config";
+import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "PR & Meme Marketing | Culture, Wit & Earned Media",
-  description:
-    "From relatable memes and trending formats to brand storytelling and earned media, we help your brand join conversations people already care about.",
-  alternates: {
-    canonical: "https://cloutadda.com/services/pr-meme-marketing",
-  },
-  openGraph: {
-    title: "PR & Meme Marketing — CLOUT ADDA®",
-    description:
-      "Your brand should be part of the conversation. Discover how strategic meme marketing and PR storytelling earn attention.",
-    url: "https://cloutadda.com/services/pr-meme-marketing",
-    type: "website",
-  },
-};
+const SERVICE_PATH = "/services/pr-meme-marketing";
+const SERVICE_DESCRIPTION =
+  "Discover how Clout Adda combines internet culture, strategic meme marketing and brand-safe PR storytelling to help brands join conversations people already care about.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "PR & Meme Marketing Agency",
+  description: SERVICE_DESCRIPTION,
+  path: SERVICE_PATH,
+  ogTitle: "PR & Meme Marketing Agency | CLOUT ADDA®",
+});
 
 const SAFEGUARDS = [
   "Audience sensitivity and regional cultural nuances",
@@ -32,8 +35,24 @@ const SAFEGUARDS = [
 ];
 
 export default function PrMemeMarketingPage() {
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: "PR & Meme Marketing", path: SERVICE_PATH },
+  ];
+
+  const serviceSchema = buildServiceSchema({
+    name: "PR & Meme Marketing",
+    description: SERVICE_DESCRIPTION,
+    path: SERVICE_PATH,
+    category: "PR and Meme Marketing Agency",
+  });
+
+  const faqSchema = buildFaqSchema(MEME_MARKETING_FAQS);
+
   return (
     <>
+      <JsonLd data={[buildBreadcrumbSchema(breadcrumbs), serviceSchema, faqSchema]} />
       <PageHeader
         badge="PR & Meme Marketing"
         number="02"
@@ -42,6 +61,7 @@ export default function PrMemeMarketingPage() {
         description="People scroll past traditional promotion every day. A relatable idea, timely meme, or earned story can make them stop."
         backHref="/services"
         backLabel="All Services"
+        breadcrumbs={breadcrumbs}
         accentColor="cyan"
         ctaHref="/contact?service=PR%20%26%20Meme%20Marketing"
         ctaLabel="Start a PR & Meme Campaign"
@@ -200,6 +220,10 @@ export default function PrMemeMarketingPage() {
         </div>
       </section>
 
+      <ServiceCrossLinks
+        currentSlug="pr-meme-marketing"
+        featuredCaseStudySlugs={["instaconfluence", "coke-studio-bharat"]}
+      />
       <HomeCtaSection />
     </>
   );

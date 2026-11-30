@@ -1,26 +1,21 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Target, Compass, ShieldCheck, Mail, Phone } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { COMPANY_INFO } from "@/data/companyData";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { StaggerGroup, StaggerItem, Reveal } from "@/components/motion/MotionPrimitives";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildCanonicalUrl, buildPageMetadata } from "@/lib/seo-config";
+import { ORGANIZATION_ID, buildBreadcrumbSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "About Us | Creative & Culture Agency",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Clout Adda | Culture-Driven Creative Agency",
   description:
-    "Clout Adda brings together brands, creativity, creators and culture through social media, creator collaborations, PR, meme marketing, podcasts and live experiences.",
-  alternates: {
-    canonical: "https://cloutadda.com/about",
-  },
-  openGraph: {
-    title: "About CLOUT ADDA® — Culture Meets Creativity",
-    description:
-      "Clout Adda is a culture-driven creative agency connecting brands with modern audiences.",
-    url: "https://cloutadda.com/about",
-    type: "website",
-  },
-};
+    "Get to know Clout Adda, our five-discipline philosophy and how we connect brands, creators, content, PR and live experiences across culture.",
+  path: "/about",
+});
 
 const DISCIPLINES = [
   {
@@ -87,8 +82,22 @@ function getInitials(name: string) {
 }
 
 export default function AboutPage() {
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ];
+
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About Clout Adda",
+    url: buildCanonicalUrl("/about"),
+    mainEntity: { "@id": ORGANIZATION_ID },
+  };
+
   return (
     <>
+      <JsonLd data={[buildBreadcrumbSchema(breadcrumbs), aboutSchema]} />
       <PageHeader
         badge="About Clout Adda"
         title="We Get the Culture. We Get the Brief. We Get to"
@@ -96,6 +105,7 @@ export default function AboutPage() {
         description="Clout Adda brings together brands, creativity, creators and culture—helping modern companies earn genuine attention across feeds and real-world stages."
         backHref="/"
         backLabel="Back to Home"
+        breadcrumbs={breadcrumbs}
         highlights={[
           "500M+ Organic Views Delivered",
           "50+ Companies & Institutions Served",
@@ -150,10 +160,12 @@ export default function AboutPage() {
 
           <Reveal variant="clip-up" className="lg:col-span-5">
             <div className="h-full rounded-[28px] overflow-hidden bg-[#050505] text-white relative min-h-[340px] flex flex-col justify-end p-8">
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1200&auto=format&fit=crop"
-                alt="Clout Adda live stage and audience energy"
-                className="absolute inset-0 h-full w-full object-cover opacity-55"
+                alt="Live conference hall stage lighting representing Clout Adda cultural and brand experiences"
+                fill
+                sizes="(max-width: 1024px) 100vw, 480px"
+                className="object-cover opacity-55"
               />
               <div
                 className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent"

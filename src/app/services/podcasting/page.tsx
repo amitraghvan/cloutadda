@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PodcastConceptSelector } from "@/components/services/PodcastConceptSelector";
+import { ServiceCrossLinks } from "@/components/services/ServiceCrossLinks";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/MotionPrimitives";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo-config";
+import { buildBreadcrumbSchema, buildServiceSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Podcasting | Branded Audio-Visual Shows & Interviews",
-  description:
-    "Turn conversations into content that travels. We help plan, produce, repurpose and distribute branded video podcasts and guest placements.",
-  alternates: {
-    canonical: "https://cloutadda.com/services/podcasting",
-  },
-  openGraph: {
-    title: "Podcasting — CLOUT ADDA®",
-    description:
-      "Turn conversations into content that travels. Branded podcasts from concept to shorts distribution.",
-    url: "https://cloutadda.com/services/podcasting",
-    type: "website",
-  },
-};
+const SERVICE_PATH = "/services/podcasting";
+const SERVICE_DESCRIPTION =
+  "Explore Clout Adda's branded podcast production, guest coordination, visual direction, short-form clip repurposing and multi-channel distribution.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Podcasting & Brand Storytelling",
+  description: SERVICE_DESCRIPTION,
+  path: SERVICE_PATH,
+  ogTitle: "Podcasting & Brand Storytelling | CLOUT ADDA®",
+});
 
 const PROCESS_TIMELINE = [
   { step: "01", title: "Concept Development", desc: "Show positioning, naming, and format design." },
@@ -48,8 +47,22 @@ const DELIVERABLES = [
 ];
 
 export default function PodcastingPage() {
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: "Podcasting", path: SERVICE_PATH },
+  ];
+
+  const serviceSchema = buildServiceSchema({
+    name: "Branded Podcasting",
+    description: SERVICE_DESCRIPTION,
+    path: SERVICE_PATH,
+    category: "Branded Podcast Production and Distribution",
+  });
+
   return (
     <>
+      <JsonLd data={[buildBreadcrumbSchema(breadcrumbs), serviceSchema]} />
       <PageHeader
         badge="Branded Podcasting"
         number="05"
@@ -58,6 +71,7 @@ export default function PodcastingPage() {
         description="Podcasts give brands room for deeper conversations and leadership storytelling—while fueling weeks of shareable short-form clips."
         backHref="/services"
         backLabel="All Services"
+        breadcrumbs={breadcrumbs}
         accentColor="dark"
         ctaHref="/contact?service=Branded%20Podcasting"
         ctaLabel="Start a Podcast Project"
@@ -147,6 +161,10 @@ export default function PodcastingPage() {
         </div>
       </section>
 
+      <ServiceCrossLinks
+        currentSlug="podcasting"
+        featuredCaseStudySlugs={["bizfluence-2", "leadership-summit"]}
+      />
       <HomeCtaSection />
     </>
   );

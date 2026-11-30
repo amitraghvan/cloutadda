@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { ActionButton } from "@/components/ui/ActionButton";
+import { BreadcrumbNav } from "@/components/seo/BreadcrumbNav";
+import type { BreadcrumbItem } from "@/lib/structured-data";
 
 interface PageHeaderProps {
   badge?: string;
@@ -12,6 +14,7 @@ interface PageHeaderProps {
   description: string;
   backHref?: string;
   backLabel?: string;
+  breadcrumbs?: BreadcrumbItem[];
   accentColor?: "pink" | "cyan" | "yellow" | "dark";
   highlights?: string[];
   ctaHref?: string;
@@ -56,6 +59,7 @@ export function PageHeader({
   description,
   backHref,
   backLabel = "Back",
+  breadcrumbs,
   accentColor = "pink",
   highlights,
   ctaHref,
@@ -88,15 +92,20 @@ export function PageHeader({
             }`}
           >
             <div className={hasRightPanel ? "lg:col-span-7" : "max-w-4xl"}>
-              {backHref && (
-                <div className="mb-5">
-                  <Link
-                    href={backHref}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#E3E3E3] bg-[#F4F4F4] px-4 py-1.5 text-xs font-semibold text-[#050505] hover:border-[#050505] transition-colors group"
-                  >
-                    <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 text-[#E91E63]" />
-                    <span>{backLabel}</span>
-                  </Link>
+              {(backHref || (breadcrumbs && breadcrumbs.length > 0)) && (
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                  {backHref ? (
+                    <Link
+                      href={backHref}
+                      className="inline-flex items-center gap-2 rounded-full border border-[#E3E3E3] bg-[#F4F4F4] px-4 py-1.5 text-xs font-semibold text-[#050505] hover:border-[#050505] transition-colors group"
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 text-[#E91E63]" />
+                      <span>{backLabel}</span>
+                    </Link>
+                  ) : (
+                    <span />
+                  )}
+                  {breadcrumbs && breadcrumbs.length > 0 && <BreadcrumbNav items={breadcrumbs} />}
                 </div>
               )}
 
